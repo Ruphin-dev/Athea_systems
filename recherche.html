@@ -1,0 +1,438 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+
+  <meta name="referrer"
+        content="strict-origin-when-cross-origin">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Recherche - Althea Systems</title>
+
+  <meta name="description"
+        content="Recherchez des équipements médicaux Althea Systems par nom, prix et disponibilité.">
+
+  <meta name="theme-color" content="#ffffff">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="img/Logo Althea Systems (1).png">
+
+  <script type="module" src="js/main.js"></script>
+</head>
+
+<body>
+
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- En-tête du site -->
+  <header class="entete">
+
+    <a class="logo" href="index.html">
+      <img src="img/Logo Althea Systems (1).png" alt="Althea Systems, accueil">
+    </a>
+
+    <a class="panier" href="panier.html">
+      Panier
+      <span class="visually-hidden">(0 article)</span>
+    </a>
+
+    <button class="menu-bouton"
+            type="button"
+            aria-expanded="true"
+            aria-controls="menu-principal">
+      Menu
+    </button>
+
+    <!-- Recherche rapide dans l'en-tête -->
+    <form class="recherche"
+          role="search"
+          action="recherche.html"
+          method="get">
+
+      <label for="q">Rechercher un produit</label>
+      <input id="q" name="q" type="search">
+      <button type="submit">Rechercher</button>
+
+    </form>
+
+    <!-- Navigation principale -->
+    <nav id="menu-principal"
+         class="menu"
+         aria-label="Menu principal">
+
+      <ul class="liste-reset">
+
+        <li>
+          <a href="index.html">Accueil</a>
+        </li>
+
+        <li>
+          <a href="categorie.html">Diagnostic</a>
+        </li>
+
+        <li>
+          <a href="connexion.html">Se connecter</a>
+        </li>
+
+        <li>
+          <a href="inscription.html">S'inscrire</a>
+        </li>
+
+        <li>
+          <a href="cgu.html">CGU</a>
+        </li>
+
+        <li>
+          <a href="mentions-legales.html">Mentions légales</a>
+        </li>
+
+        <li>
+          <a href="contact.html">Contact</a>
+        </li>
+
+        <li>
+          <a href="a-propos.html">À propos d'Althea Systems</a>
+        </li>
+
+      </ul>
+
+      <!-- Sélection de la langue -->
+      <p class="langues">
+        Langue :
+
+        <a href="recherche.html"
+           lang="fr"
+           hreflang="fr"
+           aria-current="true">
+          Français
+        </a>
+
+        <a href="en/recherche.html"
+           lang="en"
+           hreflang="en">
+          English
+        </a>
+
+        <a href="ar/recherche.html"
+           lang="ar"
+           hreflang="ar"
+           dir="rtl">
+          العربية
+        </a>
+      </p>
+
+    </nav>
+
+  </header>
+
+  <!-- Contenu de la page Recherche -->
+  <main id="contenu">
+
+    <h1>Rechercher un produit</h1>
+
+    <div class="recherche-avancee">
+
+      <!-- Formulaire de recherche avancée -->
+      <form class="facettes"
+            action="recherche.html"
+            method="get"
+            role="search"
+            aria-label="Recherche avancée">
+
+        <h2>Filtres de recherche</h2>
+
+        <!-- Recherche par nom -->
+        <div class="champ">
+
+          <label for="f-nom">Nom du produit</label>
+
+          <input id="f-nom"
+                 name="nom"
+                 type="search">
+
+        </div>
+
+        <!-- Recherche par description -->
+        <div class="champ">
+
+          <label for="f-description">Description</label>
+
+          <input id="f-description"
+                 name="description"
+                 type="search">
+
+        </div>
+
+        <!-- Recherche par caractéristique -->
+        <div class="champ">
+
+          <label for="f-caracteristique">Caractéristique</label>
+
+          <input id="f-caracteristique"
+                 name="caracteristique"
+                 type="search">
+
+        </div>
+
+        <!-- Filtres de prix -->
+        <fieldset>
+
+          <legend>Prix en euros</legend>
+
+          <div class="champ">
+
+            <label for="f-prix-min">Prix minimum</label>
+
+            <input id="f-prix-min"
+                   name="prixMin"
+                   type="number"
+                   min="0"
+                   step="0.01">
+
+          </div>
+
+          <div class="champ">
+
+            <label for="f-prix-max">Prix maximum</label>
+
+            <input id="f-prix-max"
+                   name="prixMax"
+                   type="number"
+                   min="0"
+                   step="0.01">
+
+          </div>
+
+        </fieldset>
+
+        <!-- Filtres de catégories -->
+        <fieldset>
+
+          <legend>Catégories</legend>
+
+          <div class="choix">
+
+            <input id="f-diagnostic"
+                   type="checkbox"
+                   name="categorie[]"
+                   value="diagnostic">
+
+            <label for="f-diagnostic">
+              Diagnostic
+            </label>
+
+          </div>
+
+          <div class="choix">
+
+            <input id="f-soins"
+                   type="checkbox"
+                   name="categorie[]"
+                   value="soins">
+
+            <label for="f-soins">
+              Soins
+            </label>
+
+          </div>
+
+          <div class="choix">
+
+            <input id="f-mobilier"
+                   type="checkbox"
+                   name="categorie[]"
+                   value="mobilier">
+
+            <label for="f-mobilier">
+              Mobilier
+            </label>
+
+          </div>
+
+          <div class="choix">
+
+            <input id="f-consommables"
+                   type="checkbox"
+                   name="categorie[]"
+                   value="consommables">
+
+            <label for="f-consommables">
+              Consommables
+            </label>
+
+          </div>
+
+        </fieldset>
+
+        <!-- Filtre de disponibilité -->
+        <div class="choix">
+
+          <input id="f-disponible"
+                 type="checkbox"
+                 name="disponible"
+                 value="1">
+
+          <label for="f-disponible">
+            Disponibles seulement
+          </label>
+
+        </div>
+
+        <!-- Choix du tri -->
+        <div class="champ">
+
+          <label for="f-tri">Trier par</label>
+
+          <select id="f-tri" name="tri">
+
+            <option value="recommande">
+              Recommandé
+            </option>
+
+            <option value="prix-croissant">
+              Prix croissant
+            </option>
+
+            <option value="prix-decroissant">
+              Prix décroissant
+            </option>
+
+          </select>
+
+        </div>
+
+        <button type="submit">
+          Rechercher
+        </button>
+
+      </form>
+
+      <!-- Résultats de la recherche générés en JavaScript -->
+      <section class="resultats"
+               aria-labelledby="titre-resultats">
+
+        <h2 id="titre-resultats">
+          Résultats de recherche
+        </h2>
+
+        <!-- Message affiché lorsque la recherche ne trouve rien -->
+        <p id="aucun-resultat" hidden>
+          Aucun produit ne correspond à votre recherche.
+        </p>
+
+        <!-- Les produits seront ajoutés par afficherCatalogue() -->
+        <ul id="resultats-produits"
+            class="produits liste-reset">
+        </ul>
+
+        <!-- Pagination conservée mais masquée -->
+        <nav class="pagination"
+             aria-label="Pagination des résultats"
+             hidden>
+
+          <ul class="liste-reset">
+
+            <li>
+              <a href="recherche.html?page=1"
+                 aria-current="page">
+                <span class="visually-hidden">Page </span>1
+              </a>
+            </li>
+
+            <li>
+              <a href="recherche.html?page=2">
+                <span class="visually-hidden">Page </span>2
+              </a>
+            </li>
+
+            <li>
+              <a href="recherche.html?page=3">
+                <span class="visually-hidden">Page </span>3
+              </a>
+            </li>
+
+          </ul>
+
+        </nav>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Pied de page commun -->
+  <footer class="pied">
+
+    <nav aria-label="Informations légales">
+
+      <ul class="liste-reset">
+
+        <li>
+          <a href="cgu.html">CGU</a>
+        </li>
+
+        <li>
+          <a href="mentions-legales.html">
+            Mentions légales
+          </a>
+        </li>
+
+      </ul>
+
+    </nav>
+
+    <nav aria-label="Contact">
+
+      <ul class="liste-reset">
+
+        <li>
+          <a href="contact.html">
+            Nous contacter
+          </a>
+        </li>
+
+      </ul>
+
+    </nav>
+
+    <nav aria-label="Réseaux sociaux">
+
+      <ul class="liste-reset">
+
+        <li>
+          <a href="https://www.linkedin.com/"
+             target="_blank"
+             rel="noopener noreferrer">
+            LinkedIn
+            <span class="visually-hidden">(nouvel onglet)</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="https://www.instagram.com/"
+             target="_blank"
+             rel="noopener noreferrer">
+            Instagram
+            <span class="visually-hidden">(nouvel onglet)</span>
+          </a>
+        </li>
+
+      </ul>
+
+    </nav>
+
+    <p>© 2026 Althea Systems</p>
+
+  </footer>
+
+</body>
+</html>

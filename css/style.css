@@ -1,0 +1,1743 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body, h1, h2, h3, p, ul, ol, dl, dd {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input, button {
+  font: inherit;
+}
+
+body {
+  font-family: var(--police);
+  font-size: var(--taille-texte);
+  line-height: 1.5;
+  color: var(--couleur-texte);
+  background-color: var(--couleur-fond);
+}
+
+h1 {
+  font-size: var(--taille-h1);
+}
+
+h2 {
+  font-size: var(--taille-h2);
+}
+
+h3 {
+  font-size: var(--taille-moyenne);
+}
+
+p {
+  max-width: 65ch;
+}
+
+a {
+  color: var(--couleur-primaire);
+}
+
+main {
+  padding: var(--espace);
+}
+
+:focus-visible {
+  outline: 3px solid var(--couleur-primaire);
+  outline-offset: 3px;
+}
+
+/* Lien d'évitement */
+.evitement {
+  position: absolute;
+  top: -100px;
+  left: var(--espace);
+  background: var(--couleur-surface);
+  padding: var(--espace);
+  z-index: 10;
+}
+
+.evitement:focus {
+  top: var(--espace);
+}
+
+/* Texte caché mais accessible aux lecteurs d'écran */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Listes sans puces */
+.liste-reset {
+  list-style: none;
+  padding: 0;
+}
+
+/* Boutons */
+.btn {
+  min-height: var(--cible);
+  background-color: var(--couleur-primaire);
+  color: var(--couleur-surface);
+  border: 2px solid transparent;
+  border-radius: var(--arrondi);
+  padding: 0 var(--espace);
+  cursor: pointer;
+}
+
+/* Survol des boutons actifs */
+.btn:hover:not(:disabled) {
+  background-color: var(--couleur-primaire-fonce);
+}
+
+/* Boutons désactivés */
+.btn:disabled {
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte-discret);
+  border: 2px dashed var(--couleur-texte-discret);
+  cursor: not-allowed;
+}
+
+/* Rupture de stock */
+.stock-rupture {
+  color: var(--couleur-alerte);
+  font-weight: bold;
+}
+
+
+/* En-tête */
+.entete {
+  background-color: var(--couleur-surface);
+  border-bottom: 2px solid var(--couleur-primaire);
+  padding: var(--espace);
+}
+
+/* Logo */
+.logo img {
+  height: 40px;
+  width: auto;
+}
+
+/* Panier */
+.panier {
+  position: relative;
+  display: inline-block;
+  margin-right: var(--espace);
+}
+
+/* Petit point rouge du panier */
+.panier::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: -12px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--couleur-alerte);
+}
+
+/* Bouton Menu */
+.menu-bouton {
+  min-height: var(--cible);
+  padding: 0 var(--espace);
+  background-color: var(--couleur-surface);
+  color: var(--couleur-primaire);
+  border: 2px solid var(--couleur-primaire);
+  border-radius: var(--arrondi);
+  cursor: pointer;
+}
+
+/* Champ de recherche */
+.recherche input {
+  min-height: var(--cible);
+  max-width: 100%;
+  padding: 0 var(--espace);
+  border: 1px solid var(--couleur-texte-discret);
+  border-radius: var(--arrondi);
+}
+
+/* Bouton de recherche */
+.recherche button {
+  min-height: var(--cible);
+  padding: 0 var(--espace);
+  background-color: var(--couleur-primaire);
+  color: var(--couleur-surface);
+  border: none;
+  border-radius: var(--arrondi);
+  cursor: pointer;
+}
+
+.recherche button:hover {
+  background-color: var(--couleur-primaire-fonce);
+}
+
+/* Menu de navigation */
+.menu a {
+  display: block;
+  min-height: var(--cible);
+  padding: 0.5rem;
+}
+
+/* Pied de page masqué sur téléphone */
+.pied {
+  display: none;
+}
+
+
+/* ------------------------------------------
+   A. Styles communs aux sections
+   ------------------------------------------ */
+
+/* Espacement entre les sections */
+main section {
+  margin-bottom: var(--espace-grand);
+}
+
+/* Espacement sous les titres de section */
+main h2 {
+  margin-bottom: var(--espace);
+}
+
+/* ------------------------------------------
+   B. Page d'accueil - Carrousel
+   ------------------------------------------ */
+
+/* Images du carrousel au format 16/9 */
+.carrousel img,
+.carousel img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--arrondi);
+}
+
+/* ------------------------------------------
+   C. Cartes produits
+   ------------------------------------------ */
+
+/* Liste des produits sous forme de grille */
+.top-produits > ul {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 220px), 1fr)
+  );
+  gap: var(--espace);
+}
+
+/* Apparence d'une carte produit */
+.produit {
+  padding: var(--espace);
+  background-color: var(--couleur-surface);
+  border-radius: var(--arrondi);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Images des cartes au format 4/3 */
+.produit img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--arrondi);
+}
+
+/* Prix des produits en gras */
+.produit .prix {
+  font-weight: bold;
+  font-size: var(--taille-moyenne);
+}
+
+/* Image grisée si le produit est en rupture */
+.produit:has(.stock-rupture) img {
+  filter: grayscale(1);
+}
+
+/* ------------------------------------------
+   D. Page produit - Fil d'Ariane
+   ------------------------------------------ */
+
+/* Espacement sous le fil d'Ariane */
+.ariane {
+  margin-bottom: var(--espace-grand);
+}
+
+/* Éléments du fil d'Ariane sur une ligne */
+.ariane li {
+  display: inline;
+}
+
+/* Séparateur entre les éléments */
+.ariane li + li::before {
+  content: " › ";
+  color: var(--couleur-texte-discret);
+}
+
+/* Mise en évidence de la page actuelle */
+.ariane [aria-current="page"] {
+  font-weight: bold;
+  color: var(--couleur-texte);
+}
+
+/* ------------------------------------------
+   E. Page produit - Fiche
+   ------------------------------------------ */
+
+/* Fiche produit principale */
+.fiche {
+  padding: var(--espace);
+  background-color: var(--couleur-surface);
+  border-radius: var(--arrondi);
+  margin-bottom: var(--espace-grand);
+}
+
+/* Titre du produit */
+.fiche h1 {
+  margin-bottom: var(--espace);
+}
+
+/* Organisation des photos du produit */
+.illustrations ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace);
+}
+
+/* Première photo plus grande */
+.illustrations li:first-child {
+  grid-column: 1 / -1;
+}
+
+/* Photos sans déformation */
+.illustrations img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--arrondi);
+}
+
+/* Description du produit */
+.description {
+  margin-bottom: var(--espace);
+}
+
+/* Grand prix de la fiche produit */
+.prix-fiche {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--couleur-primaire-fonce);
+  margin-bottom: var(--espace);
+}
+
+/* Disponibilité du produit */
+.fiche .stock {
+  margin-bottom: var(--espace);
+}
+
+/* ------------------------------------------
+   F. Page produit - Formulaire d'achat
+   ------------------------------------------ */
+
+/* Organisation du formulaire */
+.achat {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: var(--espace-grand);
+}
+
+/* Champ de quantité */
+.achat input {
+  min-height: var(--cible);
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--couleur-texte-discret);
+  border-radius: var(--arrondi);
+}
+
+/* Bouton d'achat sur toute la largeur */
+.achat .btn {
+  width: 100%;
+}
+
+/* ------------------------------------------
+   G. Page produit - Caractéristiques
+   ------------------------------------------ */
+
+/* Organisation des caractéristiques */
+.caracteristiques dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+/* Noms des caractéristiques en gras */
+.caracteristiques dt {
+  font-weight: bold;
+}
+
+/* Valeurs des caractéristiques */
+.caracteristiques dd {
+  color: var(--couleur-texte-discret);
+}
+
+/* ------------------------------------------
+   H. Adaptation aux écrans plus larges
+   ------------------------------------------ */
+
+@media (min-width: 768px) {
+
+  /* Contenu centré sur ordinateur */
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--espace-grand);
+  }
+
+  /* Espacement plus confortable dans les fiches */
+  .fiche {
+    padding: var(--espace-grand);
+  }
+
+  /* Pied de page réaffiché sur ordinateur */
+  .pied {
+    display: block;
+    background-color: var(--couleur-surface);
+    border-top: 2px solid var(--couleur-primaire);
+    padding: var(--espace-grand);
+  }
+
+  /* Liens du pied de page */
+  .pied ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace);
+    margin-bottom: var(--espace);
+  }
+}
+
+
+/* Amélioration de l'affichage des catégories */
+
+/* Grille responsive des catégories */
+.categories > ul {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 9rem), 1fr)
+  );
+  gap: 0.5rem;
+}
+
+
+.categories li {
+  background-color: var(--couleur-surface);
+  padding: var(--espace);
+  border-radius: var(--arrondi);
+}
+
+.categories img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  margin-bottom: 0.5rem;
+}
+
+
+/* Amélioration de l'en-tête sur ordinateur */
+
+@media (min-width: 768px) {
+
+  .entete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
+  .logo img {
+    height: 60px;
+  }
+
+  .menu-bouton {
+    display: none;
+  }
+
+  .recherche {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .menu {
+    width: 100%;
+  }
+
+  .menu ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+
+}
+
+/* Contenu principal et pied de page centrés */
+main,
+.pied {
+  width: min(100% - 2rem, 70rem);
+  margin-inline: auto;
+}
+
+/* En-tête sur toute la largeur de l'écran */
+.entete {
+  padding-inline: var(--espace);
+}
+
+
+/* Espacements adaptés aux tablettes */
+@media (min-width: 48rem) {
+  :root {
+    --espace: 1.5rem;
+  }
+}
+
+/* Espacements adaptés aux ordinateurs */
+@media (min-width: 64rem) {
+  :root {
+    --espace: 2rem;
+  }
+}
+
+
+/* Organisation flexible de l'en-tête */
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace);
+}
+
+/* Logo aligné à gauche, autres éléments poussés à droite */
+.entete .logo {
+  margin-inline-end: auto;
+}
+
+/* Recherche et navigation sur toute la largeur du téléphone */
+.entete .recherche,
+.entete .menu {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+/* Organisation du formulaire de recherche */
+.entete .recherche {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Libellé de recherche au-dessus du champ */
+.entete .recherche label {
+  flex: 0 0 100%;
+}
+
+/* Champ de recherche adaptable */
+.entete .recherche input {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+/* Bouton de recherche à sa taille naturelle */
+.entete .recherche button {
+  flex: 0 0 auto;
+}
+
+/* Recherche replacée à côté du logo sur tablette */
+@media (min-width: 48rem) {
+  .entete .recherche {
+    flex: 0 1 20rem;
+  }
+
+  .entete .menu {
+    flex: 1 1 100%;
+  }
+}
+
+/* Navigation intégrée à la ligne principale sur ordinateur */
+@media (min-width: 64rem) {
+  .entete .menu {
+    width: auto;
+    flex: 1 1 auto;
+  }
+
+  .entete .menu ul {
+    gap: 0 0.5rem;
+  }
+
+  .entete .menu a {
+    padding-inline: 0.375rem;
+  }
+}
+
+
+/* Liens du menu et du pied de page alignés horizontalement */
+.menu ul,
+.pied ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+
+/* Liens suffisamment grands pour être utilisés au doigt */
+.menu a,
+.pied a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+
+/* Langues alignées horizontalement avec retour à la ligne */
+.langues {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+  margin-block-start: 0.5rem;
+}
+
+/* Liens de langue accessibles au toucher */
+.langues a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Mise en évidence de la langue sélectionnée */
+.langues a[aria-current="true"] {
+  font-weight: bold;
+}
+
+
+/* Pied de page masqué sur téléphone et tablette */
+.pied {
+  display: none;
+}
+
+/* Pied de page en trois colonnes sur ordinateur */
+@media (min-width: 64rem) {
+  .pied {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--espace);
+  }
+
+  /* Liens organisés verticalement dans chaque colonne */
+  .pied nav ul {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  /* Copyright sur toute la largeur du pied de page */
+  .pied p {
+    grid-column: 1 / -1;
+  }
+}
+
+
+/* Image principale du carrousel au format carré sur téléphone */
+.carrousel .slide:first-child picture {
+  display: block;
+  width: 100%;
+}
+
+.carrousel .slide:first-child picture img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+/* Image large sur tablette et ordinateur */
+@media (min-width: 48rem) {
+  .carrousel .slide:first-child picture img {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+
+/* Carrousel horizontal avec défilement aimanté */
+.defile {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-inline: contain;
+}
+
+/* Chaque diapositive occupe toute la largeur du carrousel */
+.defile > .slide {
+  display: grid;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+/* Superposition de l'image et du texte */
+.defile > .slide > picture,
+.defile > .slide > img,
+.defile > .slide > .slide-texte {
+  grid-area: 1 / 1;
+}
+
+/* Images occupant la largeur de leur diapositive */
+.defile > .slide > picture,
+.defile > .slide > img {
+  width: 100%;
+}
+
+/* Images sans déformation */
+.defile > .slide > img,
+.defile > .slide > picture img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* Texte placé en bas de l'image */
+.slide-texte {
+  align-self: end;
+  z-index: 1;
+  padding: var(--espace);
+  color: #ffffff;
+  background: linear-gradient(
+    to top,
+    rgb(0 0 0 / 0.9),
+    rgb(0 0 0 / 0.55) 65%,
+    transparent
+  );
+  border-radius: 0 0 var(--arrondi) var(--arrondi);
+}
+
+/* Liens lisibles sur le fond sombre */
+.slide-texte a {
+  color: #ffffff;
+  font-weight: bold;
+}
+
+/* Défilement doux uniquement si les animations sont autorisées */
+@media (prefers-reduced-motion: no-preference) {
+  .defile {
+    scroll-behavior: smooth;
+  }
+}
+
+
+/* Navigation entre les diapositives */
+.pastilles {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-start: var(--espace);
+}
+
+/* Zone cliquable suffisamment grande pour le doigt */
+.pastilles a {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Petits ronds de navigation */
+.pastilles a::before {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--couleur-primaire);
+}
+
+/* Changement de couleur au survol */
+.pastilles a:hover::before {
+  background-color: var(--couleur-primaire-fonce);
+}
+
+
+/* Liste des produits avec retour automatique à la ligne */
+.top-produits > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace);
+}
+
+/* Chaque carte peut grandir ou rétrécir selon l'espace disponible */
+.top-produits > ul > li {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+/* Cartes de même hauteur avec contenu organisé verticalement */
+.produit {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+}
+
+/* Prix alignés en bas des cartes */
+.produit .prix {
+  margin-block-start: auto;
+}
+
+/* Animations activées uniquement si l'utilisateur les autorise */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Transition douce des cartes produits */
+  .produit {
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+  }
+
+  /* Carte mise en évidence au survol ou au clavier */
+  .produit:hover,
+  .produit:focus-within {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgb(0 0 0 / 0.15);
+  }
+
+  /* Transition douce de la couleur des boutons */
+  .btn,
+  .recherche button {
+    transition: background-color 0.2s ease;
+  }
+
+}
+
+
+/* Bandeau avec image et titre superposés */
+.bandeau {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--arrondi);
+}
+
+/* Image et titre placés dans la même case */
+.bandeau > * {
+  grid-area: 1 / 1;
+}
+
+/* Image du bandeau au format 16/9 */
+.bandeau img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* Titre en bas de l'image avec un dégradé sombre */
+.bandeau h1 {
+  align-self: end;
+  margin: 0;
+  padding: var(--espace);
+  color: #ffffff;
+  background: linear-gradient(
+    to top,
+    rgb(0 0 0 / 0.85),
+    transparent
+  );
+}
+
+
+/* Produits affichés sur une seule colonne sur téléphone */
+.produits {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espace) 0.5rem;
+}
+
+/* Empêche les cartes de dépasser leur colonne */
+.produits > li {
+  min-width: 0;
+}
+
+/* Grille adaptative sur tablette et ordinateur */
+@media (min-width: 48rem) {
+  .produits {
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100%, 16rem), 1fr)
+    );
+  }
+}
+
+
+/* Pagination centrée avec retour à la ligne */
+.pagination ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Espacement entre les produits et la pagination */
+.pagination {
+  margin-block-start: var(--espace-grand);
+}
+
+/* Liens de pagination adaptés au tactile */
+.pagination a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--couleur-primaire);
+  border-radius: var(--arrondi);
+  background-color: var(--couleur-surface);
+  color: var(--couleur-primaire);
+  text-decoration: none;
+}
+
+/* Mise en évidence de la page actuelle */
+.pagination a[aria-current="page"] {
+  background-color: var(--couleur-primaire);
+  color: #ffffff;
+  font-weight: bold;
+}
+
+/* Effet au survol des autres pages */
+.pagination a:hover:not([aria-current="page"]) {
+  background-color: var(--couleur-primaire);
+  color: #ffffff;
+}
+
+
+/* Fiche produit organisée verticalement sur téléphone */
+.fiche {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espace);
+}
+
+/* Empêche les blocs de dépasser leur colonne */
+.fiche-images,
+.fiche-infos,
+.fiche-description {
+  min-width: 0;
+}
+
+/* Fiche produit en deux colonnes sur ordinateur */
+@media (min-width: 64rem) {
+  .fiche {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "images infos"
+      "description infos";
+    align-items: start;
+  }
+
+  /* Photographies dans la colonne de gauche */
+  .fiche-images {
+    grid-area: images;
+  }
+
+  /* Informations d'achat dans la colonne de droite */
+  .fiche-infos {
+    grid-area: infos;
+    align-self: start;
+  }
+
+  /* Description sous les photographies */
+  .fiche-description {
+    grid-area: description;
+  }
+}
+
+
+/* Galerie horizontale laissant apparaître la photo suivante */
+.illustrations .galerie {
+  grid-template-columns: none;
+  grid-auto-columns: 85%;
+  gap: 1rem;
+}
+
+/* Chaque photo s'aligne au début de la zone défilante */
+.illustrations .galerie > li {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+/* Annule l'ancien agrandissement de la première photo */
+.illustrations .galerie > li:first-child {
+  grid-column: auto;
+}
+
+
+/* Espacement de la section des tailles */
+.tailles-brassard {
+  margin-block-start: var(--espace-grand);
+}
+
+.tailles-brassard p {
+  margin-bottom: var(--espace);
+}
+
+/* Défilement horizontal limité au tableau */
+.defile-tableau {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Tableau des tailles */
+.formats {
+  width: 100%;
+  min-width: 32rem;
+  border-collapse: collapse;
+  background-color: var(--couleur-surface);
+}
+
+/* Titre du tableau */
+.formats caption {
+  padding: 0.75rem;
+  text-align: left;
+  font-weight: bold;
+}
+
+/* Espacement et alignement des cellules */
+.formats th,
+.formats td {
+  padding: 0.5rem 1rem;
+  text-align: start;
+  border-bottom: 1px solid var(--couleur-texte-discret);
+}
+
+/* En-têtes des colonnes */
+.formats thead {
+  background-color: var(--couleur-primaire);
+  color: #ffffff;
+}
+
+/* Alternance de couleur entre les lignes */
+.formats tbody tr:nth-child(even) {
+  background-color: var(--couleur-fond);
+}
+
+/* Première colonne visible pendant le défilement */
+.formats tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background-color: var(--couleur-surface);
+}
+
+/* Conserve la couleur des lignes alternées */
+.formats tbody tr:nth-child(even) th {
+  background-color: var(--couleur-fond);
+}
+
+/* Première cellule de l'en-tête également fixe */
+.formats thead th:first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 2;
+  background-color: var(--couleur-primaire);
+}
+
+
+/* Format des pages imprimées */
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+/* Mise en page réservée à l'impression */
+@media print {
+
+  /* Éléments inutiles sur une fiche imprimée */
+  .evitement,
+  .entete,
+  .pied,
+  .ariane,
+  .achat,
+  .pastilles,
+  .top-produits {
+    display: none !important;
+  }
+
+  /* Texte noir sur fond blanc */
+  body {
+    color: #000000 !important;
+    background: #ffffff !important;
+    font-size: 10pt;
+  }
+
+  /* Suppression des marges de la mise en page écran */
+  main {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Fiche sur une seule colonne */
+  .fiche {
+    display: flex;
+    flex-direction: column;
+    gap: 8pt;
+    padding: 0;
+    margin: 0;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* Informations du produit avant les photographies */
+  .fiche-infos {
+    order: -1;
+  }
+
+  /* Espacements réduits pour économiser du papier */
+  .fiche h1 {
+    margin-bottom: 8pt;
+    font-size: 18pt;
+  }
+
+  .prix-fiche {
+    color: #000000 !important;
+    font-size: 16pt;
+    margin-bottom: 6pt;
+  }
+
+  .stock,
+  .stock-rupture {
+    color: #000000 !important;
+    margin-bottom: 6pt;
+  }
+
+  /* Galerie sans défilement horizontal */
+  .illustrations .galerie {
+    display: block;
+    overflow: visible;
+    width: 100%;
+  }
+
+  /* Une seule photographie imprimée */
+  .illustrations .galerie li:not(:first-child) {
+    display: none;
+  }
+
+  .illustrations .galerie li:first-child {
+    display: block;
+  }
+
+  /* Photographie adaptée au format papier */
+  .illustrations img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 6cm;
+    aspect-ratio: auto;
+    object-fit: contain;
+    margin-inline: auto;
+    filter: none;
+  }
+
+  /* Sections conservées ensemble lors de l'impression */
+  .caracteristiques,
+  .tailles-brassard,
+  .formats {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Tableau entièrement visible sans défilement */
+  .defile-tableau {
+    overflow: visible;
+    max-width: 100%;
+  }
+
+  .formats {
+    width: 100%;
+    min-width: 0;
+    font-size: 9pt;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* Cellules compactes et lisibles */
+  .formats th,
+  .formats td {
+    padding: 4pt 5pt;
+    border: 1px solid #555555;
+    overflow-wrap: anywhere;
+    color: #000000 !important;
+  }
+
+  /* Suppression des fonds colorés du tableau */
+  .formats thead,
+  .formats thead th,
+  .formats tbody th,
+  .formats tbody tr:nth-child(even),
+  .formats tbody tr:nth-child(even) th {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* La première colonne ne reste plus fixe */
+  .formats tbody th,
+  .formats thead th:first-child {
+    position: static;
+  }
+
+  /* Affichage de l'adresse après les liens externes */
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    overflow-wrap: anywhere;
+  }
+
+}
+
+
+/* Espace entre le titre et la recherche avancée */
+main > h1 {
+  margin-bottom: var(--espace-grand);
+}
+
+/* Filtres au-dessus des résultats sur téléphone */
+.recherche-avancee {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espace-grand);
+  align-items: start;
+}
+
+/* Formulaire de filtres */
+.facettes {
+  display: grid;
+  gap: var(--espace);
+  min-width: 0;
+  padding: var(--espace);
+  background-color: var(--couleur-surface);
+  border-radius: var(--arrondi);
+}
+
+/* Organisation des champs et de leurs libellés */
+.facettes .champ {
+  display: grid;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+/* Champs de recherche sur toute la largeur */
+.facettes input:not([type="checkbox"]),
+.facettes select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.5rem;
+  border: 1px solid var(--couleur-texte-discret);
+  border-radius: var(--arrondi);
+  background-color: var(--couleur-surface);
+  color: var(--couleur-texte);
+}
+
+/* Groupes de champs */
+.facettes fieldset {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--couleur-texte-discret);
+  border-radius: var(--arrondi);
+}
+
+.facettes legend {
+  padding-inline: 0.25rem;
+  font-weight: bold;
+}
+
+/* Cases à cocher et libellés */
+.facettes .choix {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+
+.facettes .choix input {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  accent-color: var(--couleur-primaire);
+}
+
+.facettes .choix label {
+  flex: 1;
+}
+
+/* Bouton de validation des filtres */
+.facettes button {
+  min-height: 44px;
+  width: 100%;
+  padding: 0.5rem var(--espace);
+  border: none;
+  border-radius: var(--arrondi);
+  background-color: var(--couleur-primaire);
+  color: #ffffff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.facettes button:hover {
+  background-color: var(--couleur-primaire-fonce);
+}
+
+/* Conteneur des résultats */
+.resultats {
+  min-width: 0;
+}
+
+.resultats h2 {
+  margin-bottom: var(--espace);
+}
+
+/* Filtres à gauche et résultats à droite sur ordinateur */
+@media (min-width: 64rem) {
+  .recherche-avancee {
+    grid-template-columns: 18rem minmax(0, 1fr);
+  }
+}
+
+
+/* Formulaires de connexion et d'inscription */
+.formulaire {
+  display: grid;
+  gap: var(--espace);
+  width: 100%;
+  max-width: 30rem;
+  padding: var(--espace);
+  background-color: var(--couleur-surface);
+  border-radius: var(--arrondi);
+}
+
+/* Champs organisés verticalement */
+.formulaire .champ {
+  display: grid;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+/* Champs suffisamment grands pour le tactile */
+.formulaire .champ input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--couleur-texte-discret);
+  border-radius: var(--arrondi);
+  background-color: var(--couleur-surface);
+  color: var(--couleur-texte);
+}
+
+/* Informations complémentaires des champs */
+.formulaire .aide {
+  font-size: var(--taille-petite);
+  color: var(--couleur-texte-discret);
+}
+
+/* Messages d'erreur masqués par défaut */
+.formulaire .erreur {
+  display: none;
+  color: var(--couleur-alerte);
+  font-size: var(--taille-petite);
+}
+
+/* Bordure rouge lorsqu'une saisie est incorrecte */
+.formulaire .champ input:user-invalid {
+  border: 2px solid var(--couleur-alerte);
+}
+
+/* Affichage des erreurs après une saisie incorrecte */
+.formulaire .champ:has(input:user-invalid) .erreur,
+.formulaire .acceptation:has(input:user-invalid) .erreur {
+  display: block;
+}
+
+/* Organisation de la case d'acceptation des CGU */
+.formulaire .acceptation {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.formulaire .case-ligne {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+/* Case à cocher accessible au toucher */
+.formulaire .case-ligne input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  accent-color: var(--couleur-primaire);
+}
+
+/* Bouton principal du formulaire */
+.formulaire button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.75rem var(--espace);
+  border: none;
+  border-radius: var(--arrondi);
+  background-color: var(--couleur-primaire);
+  color: #ffffff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Survol du bouton */
+.formulaire button:hover {
+  background-color: var(--couleur-primaire-fonce);
+}
+
+
+/* Texte blanc conservé sur les photographies */
+.bandeau h1,
+.slide-texte,
+.slide-texte a {
+  color: var(--couleur-sur-image);
+}
+
+/* Texte adapté à la couleur des boutons */
+.btn,
+.recherche button,
+.facettes button,
+.formulaire button,
+.pagination a[aria-current="page"],
+.pagination a:hover:not([aria-current="page"]),
+.formats thead {
+  color: var(--couleur-bouton-texte);
+}
+
+/* Champs de recherche et de quantité adaptés au thème */
+.recherche input,
+.achat input {
+  background-color: var(--couleur-surface);
+  color: var(--couleur-texte);
+}
+
+/* Fond blanc pour conserver la lisibilité du logo */
+@media (prefers-color-scheme: dark) {
+  .entete .logo {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.375rem;
+    background-color: #FFFFFF;
+    border-radius: var(--arrondi);
+  }
+}
+
+/* Impression toujours en mode clair */
+@media print {
+  :root {
+    color-scheme: light;
+
+    --couleur-primaire: #075985;
+    --couleur-primaire-fonce: #0B3B60;
+    --couleur-texte: #1F2937;
+    --couleur-texte-discret: #475569;
+    --couleur-fond: #F8FAFC;
+    --couleur-surface: #FFFFFF;
+    --couleur-alerte: #B91C1C;
+    --couleur-bouton-texte: #FFFFFF;
+    --couleur-sur-image: #FFFFFF;
+  }
+}
+
+
+/* Organisation des filtres du catalogue */
+.filtre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: var(--espace-grand);
+}
+
+/* Case à cocher et libellé alignés */
+.filtre label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+/* Case adaptée à une utilisation tactile */
+.filtre input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--couleur-primaire);
+  cursor: pointer;
+}
+
+/* Nombre de produits affichés */
+#nb-produits {
+  margin: 0;
+  color: var(--couleur-texte-discret);
+}
+
+
+/* Organisation du menu de tri */
+.filtre-tri {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Menu déroulant du catalogue */
+.filtre-tri select {
+  min-height: 44px;
+  min-width: 170px;
+  max-width: 100%;
+  padding: 0.5rem 0.75rem;
+
+  border: 1px solid var(--couleur-texte-discret);
+  border-radius: var(--arrondi);
+
+  background-color: var(--couleur-surface);
+  color: var(--couleur-texte);
+
+  font: inherit;
+  cursor: pointer;
+}
+
+
+/* Point rouge masqué lorsque le panier est vide */
+.panier::after {
+  display: none;
+}
+
+/* Point rouge visible lorsque le panier contient des articles */
+.panier.a-des-articles::after {
+  display: block;
+}
+
+/* Bouton d'ajout au panier dans les cartes produits */
+.produit .btn {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 1rem;
+}
+
+/* Bouton désactivé pour les produits épuisés */
+.produit .btn:disabled {
+  cursor: not-allowed;
+}
+
+
+/* Affichage du menu burger sur téléphone */
+@media (max-width: 47.999rem) {
+
+  .entete .menu-bouton {
+    display: inline-flex;
+  }
+
+  /* Masque la navigation lorsque le menu est fermé */
+  .entete:has(.menu-bouton[aria-expanded="false"]) .menu {
+    display: none;
+  }
+
+}
+
+/* Navigation toujours visible sur tablette et ordinateur */
+@media (min-width: 48rem) {
+
+  .entete .menu-bouton {
+    display: none;
+  }
+
+  .entete .menu {
+    display: block;
+  }
+
+}
+
+
+/* Boutons de navigation du carrousel */
+.commandes-carrousel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.commandes-carrousel button {
+  min-height: 44px;
+  padding: 0.75rem 1.5rem;
+
+  border: 1px solid var(--couleur-primaire);
+  border-radius: var(--arrondi);
+
+  background-color: var(--couleur-primaire);
+  color: var(--couleur-bouton-texte);
+
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.commandes-carrousel button:hover {
+  background-color: var(--couleur-primaire-fonce);
+  color: var(--couleur-bouton-texte);
+}
+
+.commandes-carrousel button:focus-visible {
+  outline: 3px solid var(--couleur-primaire);
+  outline-offset: 3px;
+}
+
+
+/* Apparence des pastilles du carrousel */
+.carrousel .pastilles a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Pastille inactive : petit cercle vide */
+.carrousel .pastilles a::after {
+  content: "";
+  display: block;
+
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+
+  border: 2px solid #7dd3fc;
+  border-radius: 50%;
+  background: transparent;
+
+  transform: none;
+  transition: all 0.2s ease;
+}
+
+/* Pastille active : cercle plein et plus grand */
+.carrousel .pastilles a[aria-current="true"]::after {
+  width: 16px;
+  height: 16px;
+  background: #7dd3fc;
+}
+
+/* Focus visible pour la navigation au clavier */
+.carrousel .pastilles a:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 2px;
+}
+
+/* Respect de la réduction des animations */
+@media (prefers-reduced-motion: reduce) {
+  .carrousel .pastilles a::after {
+    transition: none;
+  }
+}
+
+/* Supprime les anciens ronds pour éviter les doublons */
+.carrousel .pastilles a::before {
+  content: none;
+  display: none;
+}
+
+
+/* Mise en page du panier */
+.contenu-panier {
+  max-width: 1000px;
+  margin-inline: auto;
+  padding: 2rem 1rem;
+}
+
+/* Organisation des produits du panier */
+#lignes-panier {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* Présentation d'une ligne du panier */
+.ligne-panier {
+  padding: 1.5rem;
+  border: 1px solid rgba(150, 160, 180, 0.35);
+  border-radius: 8px;
+}
+
+/* Nom du produit */
+.ligne-panier h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+/* Champ de quantité */
+.champ-quantite {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 220px;
+  margin-bottom: 1rem;
+}
+
+/* Sous-total de chaque produit */
+.sous-total {
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
+
+/* Bouton de suppression */
+.ligne-panier .supprimer {
+  min-height: 44px;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+}
+
+/* Montant total du panier */
+.total-panier {
+  margin-top: 1.5rem;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
