@@ -357,3 +357,145 @@ Tableau trop large sur téléphone : Défilement horizontal limité au tableau
 Adaptation des couleurs au mode sombre : Variables CSS spécifiques au thème sombre
 
 
+jour 3 
+- Erreur d'import de mettreAJourIcone : Correction de l'export du module
+- Erreur JavaScript dans le carrousel : Correction d'une variable non définie
+- Pastilles du carrousel affichées en double : Correction de la génération des indicateurs
+- Recherche n'affichant pas les produits : Correction des imports et de l'initialisation JavaScript
+- Recherche avancée ne récupérant pas le nom : Lecture du paramètre nom dans l'URL
+- Les liens des produits ouvraient la même fiche : Transmission de l'identifiant dans l'adresse
+- Nom et prix de la fiche non actualisés : Correction des sélecteurs DOM
+- Panier réinitialisé entre les pages: Sauvegarde avec localStorage
+- Produits de test réapparaissant après suppression	: Suppression de l'ajout automatique des produits
+- Erreur d'export de la variable panier	: Ajout de export const panier = charger()
+- Panier non synchronisé entre les onglets : Utilisation de l'événement storage
+- Conflits Git lors d'une Pull Request : Résolution manuelle des conflits
+- Ces corrections ont été suivies de tests pour vérifier que les fonctionnalités précédentes restaient opérationnelles.
+
+17. Sécurité
+Le projet intègre plusieurs mesures de sécurité :
+
+- Liens externes en HTTPS
+- Protection des liens ouvrant un nouvel onglet
+- Formulaires de recherche utilisant GET
+- Formulaires de compte préparés avec POST
+- Politique Content Security Policy (CSP)
+- Politique Referrer
+- Fichier .gitignore
+- Vérification des paramètres provenant des URL
+- Validation des quantités
+- Vérification des données de localStorage
+- Affichage sécurisé avec textContent
+- Protection contre les injections XSS
+
+Les noms de produits, les résultats de recherche et les avis clients sont affichés avec textContent.
+
+Cette méthode permet d'afficher le texte sans interpréter les éventuelles balises HTML.
+
+Des données de test contenant des balises HTML ont été utilisées pour vérifier le comportement du site.
+
+La création d'éléments avec document.createElement() permet également de contrôler la structure générée.
+
+Les données non fiables ne doivent pas être insérées directement dans innerHTML.
+
+Content Security Policy
+La CSP limite les sources de contenu autorisées.
+
+Les tests du Jour 2 avaient confirmé le blocage des styles intégrés non autorisés.
+
+Les protections et leurs limites sont détaillées dans :
+
+Althea-front/docs/securite.md
+
+Limites de sécurité
+Le site étant un prototype front-end, les vérifications JavaScript sont effectuées côté navigateur.
+
+Une application commerciale réelle nécessiterait également des contrôles côté serveur pour les prix, les stocks, les comptes et les paiements.
+
+Version imprimable
+La fiche produit dispose d'une mise en page spécifique à l'impression.
+
+Les menus, formulaires d'achat et éléments inutiles sont masqués.
+
+18. La version imprimable conserve :
+
+- Le nom et le prix du produit
+- Une photographie
+- La description
+- Les caractéristiques techniques
+- Le tableau des tailles
+
+L'aperçu avant impression tenait sur une page A4 dans les conditions testées au Jour 2.
+
+19. Comment ouvrir le site
+Prérequis
+Le projet nécessite :
+
+- Un navigateur moderne compatible avec JavaScript ES6
+- Python 3 ou un serveur HTTP local équivalent
+- Depuis le Jour 3, le site doit être exécuté depuis un serveur local pour permettre le chargement des modules JavaScript et des avis avec fetch().
+
+L'ouverture directe des fichiers HTML avec file:// peut provoquer des restrictions du navigateur.
+
+20. Méthode recommandée : serveur Python
+- Télécharger ou cloner le dépôt GitHub.
+- Ouvrir un terminal dans le dossier Althea-front.
+- Exécuter la commande :
+- python -m http.server 8000
+- Ouvrir le navigateur à l'adresse :
+http://localhost:8000/index.html
+
+Accès aux pages
+Page	Adresse
+Accueil	http://localhost:8000/index.html
+Catégorie	http://localhost:8000/categorie.html
+Produit	http://localhost:8000/produit.html?id=tensiometre-consultation
+Recherche	http://localhost:8000/recherche.html
+Connexion	http://localhost:8000/connexion.html
+Inscription	http://localhost:8000/inscription.html
+Panier	http://localhost:8000/panier.html
+Tests JavaScript	http://localhost:8000/categorie.html?tests
+Limites du projet
+Le site est un prototype pédagogique.
+
+22. Certaines fonctionnalités restent à développer :
+
+- Authentification et création de comptes réels
+- Backend et base de données
+- Paiement et validation de commande
+- Gestion des stocks côté serveur
+- Pagination dynamique
+- Recherche par description et caractéristiques
+- Filtrage fonctionnel par catégorie
+- Changement effectif de langue
+- Défilement automatique du carrousel
+- Données techniques propres à chaque produit
+- Avis clients provenant d'une base de données
+- Synchronisation du panier entre différents appareils
+- Le panier actuel est enregistré dans le navigateur utilisé.
+
+Les produits, les illustrations et les avis sont des données de démonstration.
+
+Une version future pourrait intégrer une API, une base de données et un système de paiement.
+
+23. Gestion des versions avec Git
+Le projet utilise Git et GitHub pour gérer les différentes étapes du développement.
+
+Les modifications ont été organisées en branches, puis intégrées à main à l'aide de Pull Requests.
+
+Cette organisation permet de suivre les changements et de vérifier les fonctionnalités avant leur fusion.
+
+24. Versions du projet
+Version	Contenu
+- Jour 1. Structure HTML et premiers styles
+- Jour 2. Responsive, accessibilité, sécurité et audits
+- Jour 3. JavaScript, catalogue dynamique, recherche, avis et panier
+Tags Git
+
+Les versions de rendu sont identifiées par les étiquettes :
+
+jour 2 : version du TP Responsive
+jour 3 : version finale du TP JavaScript, à créer après la fusion de la dernière branche
+Les tags permettent de retrouver précisément les versions remises à l'enseignant.
+
+
