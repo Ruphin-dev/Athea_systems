@@ -54,10 +54,18 @@ main {
 }
 
 /* Lien d'évitement */
-.evitement {
+/* .evitement {
   position: absolute;
   top: -100px;
   left: var(--espace);
+  background: var(--couleur-surface);
+  padding: var(--espace);
+  z-index: 10;
+} */
+ .evitement {
+  position: absolute;
+  top: -100px;
+  inset-inline-start: var(--espace);
   background: var(--couleur-surface);
   padding: var(--espace);
   z-index: 10;
@@ -128,18 +136,35 @@ main {
 }
 
 /* Panier */
-.panier {
+/* .panier {
   position: relative;
   display: inline-block;
   margin-right: var(--espace);
+} */
+
+.panier {
+  position: relative;
+  display: inline-block;
+  margin-inline-end: var(--espace);
 }
 
 /* Petit point rouge du panier */
-.panier::after {
+/* .panier::after {
   content: "";
   position: absolute;
   top: 8px;
   right: -12px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--couleur-alerte);
+} */
+
+.panier::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  inset-inline-end: -12px;
   width: 10px;
   height: 10px;
   border-radius: 50%;

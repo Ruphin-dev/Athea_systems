@@ -13,7 +13,7 @@ export const creerCarte = (produit) => {
 
   // Image du produit
   const image = document.createElement("img");
-  image.src = "img/stéthoscope.jpg";
+  image.src = "img/stethoscope.jpg";
   image.alt = "";
   image.width = 400;
   image.height = 300;

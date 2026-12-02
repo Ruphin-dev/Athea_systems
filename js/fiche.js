@@ -24,8 +24,16 @@ export const initialiserFiche = () => {
 
   if (!produit) {
     console.warn(`Produit introuvable : ${id}`);
+
+    fiche.textContent = "";
+    const message = document.createElement("p");
+    message.textContent = "Produit introuvable.";
+    message.setAttribute("role", "alert");
+
+    fiche.appendChild(message);
+    
     return;
-  }
+  } 
 
   // Synchronise l'identifiant de la fiche
   fiche.dataset.id = produit.id;

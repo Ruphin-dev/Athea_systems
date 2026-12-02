@@ -2,8 +2,16 @@
 import { formaterPrix } from "./outils.js";
 import { trierCatalogue, trierPar, lireTri } from "./tri.js";
 import { normaliser, filtrerProduits } from "./recherche.js";
+import {
+  panier,
+  CLE,
+  recharger,
+  ajouter,
+  changerQuantite
+} from "./panier.js";
+import { produits } from "./produits.js";
 
-/* Exécute les tests du catalogue, du tri et de la recherche */
+/* Exécute les tests du catalogue, du tri, de la recherche et du panier */
 export const lancerTests = () => {
 
   // Produits fictifs réservés aux tests
@@ -58,6 +66,96 @@ export const lancerTests = () => {
     donneesTest,
     { prixMax: 20 }
   );
+
+  /* Prépare les tests du panier */
+
+  // Sauvegarde le panier initial
+  const sauvegardeInitiale = localStorage.getItem(CLE);
+
+  // Récupère un produit disponible pour les tests
+  const produitTest = produits.find(
+    (produit) => produit.stock > 0
+  );
+
+  // Restaure le panier après un test
+  const restaurerPanier = () => {
+
+    if (sauvegardeInitiale === null) {
+      localStorage.removeItem(CLE);
+    } else {
+      localStorage.setItem(CLE, sauvegardeInitiale);
+    }
+
+    recharger();
+  };
+
+  /* Test 11 : JSON cassé */
+
+  let jsonInvalide = false;
+
+  try {
+
+    localStorage.setItem(CLE, "{json cassé");
+
+    recharger();
+
+    jsonInvalide = panier.length === 0;
+
+  } catch (erreur) {
+
+    console.warn("Erreur pendant le test du JSON cassé :", erreur);
+
+  } finally {
+
+    restaurerPanier();
+  }
+
+  /* Test 12 : quantité hors limites */
+
+  let quantiteInvalide = false;
+
+  if (produitTest) {
+
+    try {
+
+      localStorage.setItem(
+        CLE,
+        JSON.stringify([
+          {
+            id: produitTest.id,
+            quantite: 2
+          }
+        ])
+      );
+
+      recharger();
+
+      changerQuantite(produitTest.id, 100);
+
+      quantiteInvalide =
+        panier.length === 1 &&
+        panier[0].quantite === 2;
+
+    } catch (erreur) {
+
+      console.warn("Erreur pendant le test de quantité :", erreur);
+
+    } finally {
+
+      restaurerPanier();
+    }
+  }
+
+  /* Test 13 : produit inconnu */
+
+  const panierAvantTest = JSON.stringify(panier);
+
+  ajouter("produit-inconnu-test");
+
+  const produitInconnuRefuse =
+    JSON.stringify(panier) === panierAvantTest;
+
+  /* Liste des tests */
 
   const essais = [
 
@@ -136,6 +234,24 @@ export const lancerTests = () => {
       && !resultatsPrixMax.some(
         (p) => p.id === "prioritaire"
       )
+    ],
+
+    // Test 11 : un JSON incorrect ne bloque pas le panier
+    [
+      "Gestion d'un JSON cassé",
+      jsonInvalide
+    ],
+
+    // Test 12 : une quantité supérieure à 99 est refusée
+    [
+      "Refus d'une quantité hors limites",
+      produitTest !== undefined && quantiteInvalide
+    ],
+
+    // Test 13 : un produit inconnu ne peut pas être ajouté
+    [
+      "Refus d'un produit inconnu",
+      produitInconnuRefuse
     ]
 
   ];

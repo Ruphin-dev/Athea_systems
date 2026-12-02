@@ -129,9 +129,14 @@ export const initialiserRecherche = () => {
   /* Met à jour le titre et le nombre de résultats */
   const nombre = produitsTries.length;
 
-  titre.textContent =
-    `Résultats pour « ${mot} » : ${nombre} produit${nombre > 1 ? "s" : ""}`;
+  if  (mot){
+    titre.textContent =
+          `Résultats pour « ${mot} » : ${nombre} produit${nombre > 1 ? "s" : ""}`;       
+  }else{
+     titre.textContent = `Tous les produits : ${nombre} produits`;
+  }
 
+  
   /* Affiche le message si aucun produit n'est trouvé */
   aucunResultat.hidden = nombre > 0;
 
@@ -199,4 +204,4 @@ export const initialiserRecherche = () => {
     mettreAJourIcone();
   });
 
-};
+};  

@@ -1,7 +1,10 @@
 
+import { initialiserLangue } from "./langue.js";
+
 import { produits } from "./produits.js";
 import { trierPar, lireTri } from "./tri.js";
 import { afficherCatalogue } from "./catalogue.js";
+
 import {
   ajouter,
   CLE,
@@ -20,15 +23,14 @@ import {
   afficherPanier
 } from "./vue-panier.js";
 
+/* Initialise d'abord la langue */
+await initialiserLangue();
+
 /* Initialise les composants des différentes pages */
 initialiserMenu();
 initialiserCarrousel();
 initialiserFiche();
-initialiserVuePanier();
 chargerAvis();
-initialiserRecherche();
-
-/* Initialise la recherche sur la page Recherche */
 initialiserRecherche();
 
 /* Récupération des éléments du catalogue */
@@ -108,20 +110,16 @@ if (new URLSearchParams(window.location.search).has("tests")) {
   lancerTests();
 }
 
-
 /* Initialise la page Panier */
 if (document.querySelector("#lignes-panier")) {
 
-  // Affiche uniquement les produits réellement enregistrés
   initialiserVuePanier();
 
 }
 
-
 /* Synchronise le panier lorsque localStorage change dans un autre onglet */
 window.addEventListener("storage", (event) => {
 
-  // Ignore les modifications qui concernent d'autres données
   if (event.key !== CLE) {
     return;
   }
@@ -129,10 +127,10 @@ window.addEventListener("storage", (event) => {
   // Recharge les nouvelles données du panier
   recharger();
 
-  // Met à jour l'indicateur du panier dans l'en-tête
+  // Met à jour l'indicateur du panier
   mettreAJourIcone();
 
-  // Actualise les lignes et le total si la page Panier est ouverte
+  // Actualise les lignes et le total
   if (document.querySelector("#lignes-panier")) {
     afficherPanier();
   }
