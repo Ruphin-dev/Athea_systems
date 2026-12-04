@@ -1,407 +1,648 @@
+
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
+
 <head>
   <meta charset="UTF-8">
-   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 
-  <meta name="referrer"
-        content="strict-origin-when-cross-origin">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 
-  <title>Althea</title>
+  <meta
+    name="referrer"
+    content="strict-origin-when-cross-origin">
 
-  <meta name="description" content="Althea est un site web qui propose de la vente de produits médicaux pour professionnels.">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>Althea Systems</title>
+
+  <meta
+    name="description"
+    content="Althea Systems propose des équipements médicaux pour les professionnels de santé.">
+
   <meta name="theme-color" content="#ffffff">
 
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="img/logo _althea -systems (1).png">
 
-<script type="module" src="js/main.js"></script>
-
+  <script type="module" src="js/main.js"></script>
 </head>
 
 <body>
 
-  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <!-- Lien d'évitement -->
+  <a
+    class="evitement"
+    href="#contenu"
+    data-i18n="evitement">
+    Aller au contenu
+  </a>
 
+  <!-- En-tête du site -->
   <header class="entete">
 
+    <!-- Logo -->
     <a class="logo" href="index.html">
-      <img src="img/logo _althea -systems (1).png" alt="Althea Systems, accueil">
+      <img
+        src="img/logo _althea -systems (1).png"
+        alt="Althea Systems">
     </a>
 
+    <!-- Panier -->
     <a class="panier" href="panier.html">
-      Panier
-      <span class="visually-hidden">(4 articles)</span>
+      <span data-i18n="panier">
+        Panier
+      </span>
+
+      <span class="visually-hidden"></span>
     </a>
 
-    <button class="menu-bouton"
-            type="button"
-            aria-expanded="true"
-            aria-controls="menu-principal">
+    <!-- Bouton du menu -->
+    <button
+      class="menu-bouton"
+      type="button"
+      aria-expanded="true"
+      aria-controls="menu-principal"
+      data-i18n="menu">
       Menu
     </button>
 
-    <form class="recherche" role="search" action="recherche.html" method="get">
-      <label for="q">Rechercher un produit</label>
-      <input id="q" name="q" type="search">
-      <button type="submit">Rechercher</button>
+    <!-- Recherche rapide -->
+    <form
+      class="recherche"
+      role="search"
+      action="recherche.html"
+      method="get">
+
+      <label
+        for="q"
+        data-i18n="recherche-label">
+        Rechercher un produit
+      </label>
+
+      <input
+        id="q"
+        name="q"
+        type="search">
+
+      <button
+        type="submit"
+        data-i18n="recherche-bouton">
+        Rechercher
+      </button>
+
     </form>
 
-    <nav id="menu-principal"
-         class="menu"
-         aria-label="Menu principal">
+    <!-- Navigation principale -->
+    <nav
+      id="menu-principal"
+      class="menu"
+      aria-label="Menu principal"
+      data-i18n-aria-label="menu-principal">
 
       <ul class="liste-reset">
+
         <li>
-          <a href="index.html" aria-current="page">Accueil</a>
+          <a
+            href="index.html"
+            aria-current="page"
+            data-i18n="nav-accueil">
+            Accueil
+          </a>
         </li>
-        <li>  
-          <a href="categorie.html">Diagnostic</a>
-        </li>
+
         <li>
-          <a href="connexion.html">Se connecter</a>
+          <a
+            href="categorie.html"
+            data-i18n="nav-diagnostic">
+            Diagnostic
+          </a>
         </li>
+
         <li>
-          <a href="inscription.html">S'inscrire</a>
+          <a
+            href="connexion.html"
+            data-i18n="nav-connexion">
+            Se connecter
+          </a>
         </li>
+
         <li>
-          <a href="cgu.html">CGU</a>
+          <a
+            href="inscription.html"
+            data-i18n="nav-inscription">
+            S'inscrire
+          </a>
         </li>
+
         <li>
-          <a href="mentions-legales.html">Mentions légales</a>
+          <a
+            href="cgu.html"
+            data-i18n="nav-cgu">
+            CGU
+          </a>
         </li>
+
         <li>
-          <a href="contact.html">Contact</a>
+          <a
+            href="mentions-legales.html"
+            data-i18n="nav-mentions">
+            Mentions légales
+          </a>
         </li>
+
         <li>
-          <a href="a-propos.html">À propos d'Althea Systems</a>
+          <a
+            href="contact.html"
+            data-i18n="nav-contact">
+            Contact
+          </a>
         </li>
+
+        <li>
+          <a
+            href="a-propos.html"
+            data-i18n="nav-apropos">
+            À propos d'Althea Systems
+          </a>
+        </li>
+
       </ul>
 
+      <!-- Sélecteur de langue -->
       <p class="langues">
-        Langue :
-         <a href="?lang=fr"
-             lang="fr"
-             hreflang="fr">Français</a>
 
-        <a href="?lang=en" 
-            lang="en"  
-            hreflang="en">English</a>  
-        
-        <a href="?lang=ar"
-            lang="ar"
-            hreflang="ar"
-            dir="rtl">العربية</a>
-           
+        <span data-i18n="langue">
+          Langue :
+        </span>
+
+        <a
+          href="?lang=fr"
+          data-lang="fr"
+          lang="fr"
+          hreflang="fr">
+          Français
+        </a>
+
+        <a
+          href="?lang=en"
+          data-lang="en"
+          lang="en"
+          hreflang="en">
+          English
+        </a>
+
+        <a
+          href="?lang=ar"
+          data-lang="ar"
+          lang="ar"
+          hreflang="ar"
+          dir="rtl">
+          العربية
+        </a>
+
       </p>
 
     </nav>
 
   </header>
 
+  <!-- Contenu principal -->
   <main id="contenu">
 
-    <h1>
-      Althea Systems : votre partenaire de confiance pour des
-      équipements médicaux de qualité, au service de votre santé.
+    <!-- Présentation du site -->
+    <h1 data-i18n="accueil-titre">
+      Althea Systems : votre partenaire de confiance
+      pour des équipements médicaux de qualité,
+      au service de votre santé.
     </h1>
 
-    
-  <section class="carrousel" aria-label="À la une">
+    <!-- Carrousel -->
+    <section
+      class="carrousel"
+      aria-label="À la une"
+      data-i18n-aria-label="accueil-une">
 
-    <ul id="une-defile" class="defile liste-reset"
+      <ul
+        id="une-defile"
+        class="defile liste-reset"
         tabindex="0"
-        aria-label="À la une, à faire défiler">
+        aria-label="À la une, à faire défiler"
+        data-i18n-aria-label="accueil-defile">
 
-      <li id="une-1" class="slide">
+        <!-- Diapositive 1 -->
+        <li id="une-1" class="slide">
 
-        <picture>
-          <source
-            media="(min-width: 48rem)"
-            srcset="img/gants_examen_en_nitrile.jpg"
-            width="1280"
-            height="720">
+          <picture>
+
+            <source
+              media="(min-width: 48rem)"
+              srcset="img/gants_examen_en_nitrile.jpg"
+              width="1280"
+              height="720">
+
+            <img
+              src="img/gants_examen_en_nitrile.jpg"
+              alt=""
+              width="800"
+              height="800"
+              fetchpriority="high">
+
+          </picture>
+
+          <div class="slide-texte">
+
+            <p data-i18n="accueil-gants-texte">
+              Découvrez notre gamme de gants médicaux
+              pour une protection optimale au quotidien.
+            </p>
+
+            <a
+              href="categorie.html"
+              data-i18n="accueil-gants-lien">
+              Découvrir nos gants médicaux
+            </a>
+
+          </div>
+
+        </li>
+
+        <!-- Diapositive 2 -->
+        <li id="une-2" class="slide">
 
           <img
-            src="img/gants_examen_en_nitrile.jpg"  
-            alt="Gants de protection médicale"
-            width="800"
-            height="800"
-            fetchpriority="high">
-        </picture>
+            src="img/pansements.jpg"
+            alt=""
+            width="720"
+            height="405"
+            loading="lazy">
 
-        <div class="slide-texte">
-          <p>
-            Découvrez notre gamme de gants médicaux pour une
-            protection optimale au quotidien.
-          </p>
+          <div class="slide-texte">
 
-          <a href="catalogue.html">
-            Découvrir nos gants médicaux
-          </a>
-        </div>
+            <p data-i18n="accueil-pansements-texte">
+              Protégez et soignez efficacement les blessures
+              avec notre sélection de pansements.
+            </p>
 
-      </li>
+            <a
+              href="categorie.html"
+              data-i18n="accueil-pansements-lien">
+              Découvrir nos pansements
+            </a>
 
-      <li id="une-2" class="slide">
+          </div>
 
-        <img
-          src="img/pansements.jpg"
-          alt="Pansements médicaux"
-          width="720"
-          height="405"
-          loading="lazy">
+        </li>
 
-        <div class="slide-texte">
-          <p>
-            Protégez et soignez efficacement les blessures
-            avec notre sélection de pansements.
-          </p>
+        <!-- Diapositive 3 -->
+        <li id="une-3" class="slide">
 
-          <a href="catalogue.html">
-            Découvrir nos pansements
-          </a>
-        </div>
+          <img
+            src="img/tensiometre_vu_de_ face.jpg"
+            alt=""
+            width="720"
+            height="405"
+            loading="lazy">
 
-      </li>
+          <div class="slide-texte">
 
-      <li id="une-3" class="slide">
+            <p data-i18n="accueil-tensiometre-texte">
+              Surveillez votre tension artérielle facilement
+              grâce à nos tensiomètres.
+            </p>
 
-        <img
-          src="img/tensiometre_vu_de_ face.jpg" 
-          alt="Tensiomètre de bras"
-          width="720"
-          height="405"
-          loading="lazy">
+            <a
+              href="produit.html?id=tensiometre-bras"
+              data-i18n="accueil-tensiometre-lien">
+              Découvrir notre tensiomètre
+            </a>
 
-        <div class="slide-texte">
-          <p>
-            Surveillez votre tension artérielle facilement
-            grâce à nos tensiomètres.
-          </p>
+          </div>
 
-          <a href="produit.html">
-            Découvrir notre tensiomètre
-          </a>
-        </div>
+        </li>
 
-      </li>
+      </ul>
 
-    </ul>
+      <!-- Pastilles de navigation -->
+      <nav
+        class="pastilles"
+        aria-label="Choisir une slide"
+        data-i18n-aria-label="accueil-pastilles">
 
+        <a href="#une-1" aria-current="true">
 
-<nav class="pastilles" aria-label="Choisir une slide">
+          <span
+            class="visually-hidden"
+            data-i18n="accueil-diapo-1">
+            Afficher la diapositive 1 : Gants médicaux
+          </span>
 
-  <a href="#une-1" aria-current="true">
-    <span class="visually-hidden">
-      Afficher la diapositive 1 : Gants médicaux
-    </span>
-  </a>
+        </a>
 
-  <a href="#une-2">
-    <span class="visually-hidden">
-      Afficher la diapositive 2 : Pansements
-    </span>
-  </a>
+        <a href="#une-2">
 
-  <a href="#une-3">
-    <span class="visually-hidden">
-      Afficher la diapositive 3 : Tensiomètre
-    </span>
-  </a>
+          <span
+            class="visually-hidden"
+            data-i18n="accueil-diapo-2">
+            Afficher la diapositive 2 : Pansements
+          </span>
 
-</nav>
+        </a>
 
+        <a href="#une-3">
 
-<div class="commandes-carrousel">
+          <span
+            class="visually-hidden"
+            data-i18n="accueil-diapo-3">
+            Afficher la diapositive 3 : Tensiomètre
+          </span>
 
-  <button
-    class="precedent"
-    type="button"
-    aria-controls="une-defile">
-    Précédent
-  </button>
+        </a>
 
-  <button
-    class="suivant"
-    type="button"
-    aria-controls="une-defile">
-    Suivant
-  </button>
+      </nav>
 
-</div>
+      <!-- Boutons du carrousel -->
+      <div class="commandes-carrousel">
 
+        <button
+          class="precedent"
+          type="button"
+          aria-controls="une-defile"
+          data-i18n="precedent">
+          Précédent
+        </button>
 
-  </section>
+        <button
+          class="suivant"
+          type="button"
+          aria-controls="une-defile"
+          data-i18n="suivant">
+          Suivant
+        </button>
 
+      </div>
 
-    <p class="texte-fixe">
-      Althea Systems propose depuis sa création une sélection
-      d'équipements médicaux destinés aux professionnels de santé.
-      Nous nous engageons à privilégier des produits fiables
-      et de qualité pour répondre à leurs besoins.
+    </section>
+
+    <!-- Présentation de l'entreprise -->
+    <p
+      class="texte-fixe"
+      data-i18n="accueil-presentation">
+      Althea Systems propose depuis sa création
+      une sélection d'équipements médicaux destinés
+      aux professionnels de santé.
+      Nous nous engageons à privilégier des produits
+      fiables et de qualité pour répondre à leurs besoins.
     </p>
 
-    <section class="categories" aria-labelledby="titre-categories">
+    <!-- Catégories -->
+    <section
+      class="categories"
+      aria-labelledby="titre-categories">
 
-      <h2 id="titre-categories">Nos catégories</h2>
+      <h2
+        id="titre-categories"
+        data-i18n="accueil-categories">
+        Nos catégories
+      </h2>
 
       <ul class="liste-reset">
 
+        <!-- Diagnostic -->
         <li>
-          <a href="catalogue.html">
 
-            <img src="img/stethoscope.jpg"  
-                 alt=""
-                 width="400"
-                 height="300"
-                 loading="lazy">
+          <a href="categorie.html">
 
-            Diagnostic
+            <img
+              src="img/stethoscope.jpg"
+              alt=""
+              width="400"
+              height="300"
+              loading="lazy">
+
+            <span data-i18n="nav-diagnostic">
+              Diagnostic
+            </span>
+
           </a>
+
         </li>
 
+        <!-- Soins -->
         <li>
-          <a href="catalogue.html">
 
-            <img src="img/pansements.jpg"
-                 alt=""
-                 width="400"
-                 height="300"
-                 loading="lazy">
+          <a href="categorie.html">
 
-            Soins
+            <img
+              src="img/pansements.jpg"
+              alt=""
+              width="400"
+              height="300"
+              loading="lazy">
+
+            <span data-i18n="categorie-soins">
+              Soins
+            </span>
+
           </a>
+
         </li>
 
+        <!-- Mobilier -->
         <li>
-          <a href="catalogue.html">
 
-            <img src="img/logo _althea -systems (1).png" 
-                 alt=""
-                 width="400"
-                 height="300"
-                 loading="lazy">
+          <a href="categorie.html">
 
-            Mobilier
+            <img
+              src="img/logo _althea -systems (1).png"
+              alt=""
+              width="400"
+              height="300"
+              loading="lazy">
+
+            <span data-i18n="categorie-mobilier">
+              Mobilier
+            </span>
+
           </a>
+
         </li>
 
+        <!-- Consommables -->
         <li>
-          <a href="catalogue.html">
-            <img src="img/gants_examen_en_nitrile.jpg"
-  
-                 alt=""
-                 width="400"
-                 height="300"
-                 loading="lazy">
 
-            Consommables
+          <a href="categorie.html">
+
+            <img
+              src="img/gants_examen_en_nitrile.jpg"
+              alt=""
+              width="400"
+              height="300"
+              loading="lazy">
+
+            <span data-i18n="categorie-consommables">
+              Consommables
+            </span>
+
           </a>
+
         </li>
 
       </ul>
 
     </section>
 
-    <section class="top-produits"
-             aria-labelledby="titre-top-produits">
+    <!-- Produits mis en avant -->
+    <section
+      class="top-produits"
+      aria-labelledby="titre-top-produits">
 
-      <h2 id="titre-top-produits">Les Top Produits du moment</h2>
+      <h2
+        id="titre-top-produits"
+        data-i18n="accueil-top">
+        Les Top Produits du moment
+      </h2>
 
       <ul class="liste-reset">
 
+        <!-- Produit 1 -->
         <li>
+
           <article class="produit">
 
-            <img src="img/gants_examen_en_nitrile.jpg"  
-                 alt=""
-                 width="400"
-                 height="300"
-                 loading="lazy">
+            <img
+              src="img/gants_examen_en_nitrile.jpg"
+              alt=""
+              width="400"
+              height="300"
+              loading="lazy">
 
             <h3>
-              <a href="produit.html">Gants médicaux</a>
+              <a
+                href="produit.html?id=gants"
+                data-i18n="top-gants">
+                Gants médicaux
+              </a>
             </h3>
 
             <p class="prix">
               <data value="9.90">9,90 €</data>
             </p>
 
-            <p class="stock">En stock</p>
+            <p
+              class="stock"
+              data-i18n="en-stock">
+              En stock
+            </p>
 
           </article>
+
         </li>
 
+        <!-- Produit 2 -->
         <li>
+
           <article class="produit">
 
-            <img src="img/pansements.jpg"
-                 alt=""
-                 width="400"
-                 height="300"
-                 loading="lazy">
+            <img
+              src="img/pansements.jpg"
+              alt=""
+              width="400"
+              height="300"
+              loading="lazy">
 
             <h3>
-              <a href="produit.html">Pansements stériles</a>
+              <a
+                href="categorie.html"
+                data-i18n="top-pansements">
+                Pansements stériles
+              </a>
             </h3>
 
             <p class="prix">
               <data value="5.90">5,90 €</data>
             </p>
 
-            <p class="stock">En stock</p>
+            <p
+              class="stock"
+              data-i18n="en-stock">
+              En stock
+            </p>
 
           </article>
+
         </li>
 
+        <!-- Produit 3 -->
         <li>
+
           <article class="produit">
 
-            <img src="img/tensiometre_vu_de _cote.jpg"  
-                 alt=""
-                 width="400"
-                 height="300"
-                 loading="lazy">
+            <img
+              src="img/tensiometre_vu_de _cote.jpg"
+              alt=""
+              width="400"
+              height="300"
+              loading="lazy">
 
             <h3>
-              <a href="produit.html">Tensiomètre de bras</a>
+              <a
+                href="produit.html?id=tensiometre-bras"
+                data-i18n="top-tensiometre">
+                Tensiomètre de bras
+              </a>
             </h3>
 
             <p class="prix">
               <data value="49.90">49,90 €</data>
             </p>
 
-            <p class="stock stock-rupture">
+            <p
+              class="stock stock-rupture"
+              data-i18n="rupture">
               En rupture de stock
             </p>
 
           </article>
+
         </li>
 
+        <!-- Produit 4 -->
         <li>
+
           <article class="produit">
 
-            <img src="img/gants_examen_en_nitrile.jpg"  
-                 alt=""
-                 width="400"
-                 height="300"
-                 loading="lazy">
+            <img
+              src="img/gants_examen_en_nitrile.jpg"
+              alt=""
+              width="400"
+              height="300"
+              loading="lazy">
 
             <h3>
-              <a href="produit.html">Gants d'examen en nitrile</a>
+              <a
+                href="produit.html?id=gants"
+                data-i18n="top-gants-nitrile">
+                Gants d'examen en nitrile
+              </a>
             </h3>
 
             <p class="prix">
               <data value="12.90">12,90 €</data>
             </p>
 
-            <p class="stock">En stock</p>
+            <p
+              class="stock"
+              data-i18n="en-stock">
+              En stock
+            </p>
 
           </article>
+
         </li>
 
       </ul>
@@ -410,56 +651,107 @@
 
   </main>
 
-  
-<footer class="pied">
+  <!-- Pied de page -->
+  <footer class="pied">
 
-  <nav aria-label="Informations légales">
-    <ul class="liste-reset">
-      <li>
-        <a href="cgu.html">CGU</a>
-      </li>
-      <li>
-        <a href="mentions-legales.html">Mentions légales</a>
-      </li>
-    </ul>
-  </nav>
+    <!-- Liens légaux -->
+    <nav
+      aria-label="Informations légales"
+      data-i18n-aria-label="footer-legales">
 
-  <nav aria-label="Contact">
-    <ul class="liste-reset">
-      <li>
-        <a href="contact.html">Nous contacter</a>
-      </li>
-    </ul>
-  </nav>
+      <ul class="liste-reset">
 
-  <nav aria-label="Réseaux sociaux">
-    <ul class="liste-reset">
-      
-<li>
-  <a href="https://www.linkedin.com/"
-     target="_blank"
-     rel="noopener noreferrer">
-    LinkedIn
-    <span class="visually-hidden">(nouvel onglet)</span>
-  </a>
-</li>
+        <li>
+          <a
+            href="cgu.html"
+            data-i18n="nav-cgu">
+            CGU
+          </a>
+        </li>
 
-<li>
-  <a href="https://www.instagram.com/"
-     target="_blank"
-     rel="noopener noreferrer">
-    Instagram
-    <span class="visually-hidden">(nouvel onglet)</span>
-  </a>
-</li>
+        <li>
+          <a
+            href="mentions-legales.html"
+            data-i18n="nav-mentions">
+            Mentions légales
+          </a>
+        </li>
 
-    </ul>
-  </nav>
+      </ul>
 
-  <p>© 2026 Althea Systems</p>
+    </nav>
 
-</footer>
+    <!-- Contact -->
+    <nav
+      aria-label="Contact"
+      data-i18n-aria-label="nav-contact">
 
+      <ul class="liste-reset">
+
+        <li>
+          <a
+            href="contact.html"
+            data-i18n="footer-contacter">
+            Nous contacter
+          </a>
+        </li>
+
+      </ul>
+
+    </nav>
+
+    <!-- Réseaux sociaux -->
+    <nav
+      aria-label="Réseaux sociaux"
+      data-i18n-aria-label="footer-reseaux">
+
+      <ul class="liste-reset">
+
+        <li>
+
+          <a
+            href="https://www.linkedin.com/"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            LinkedIn
+
+            <span
+              class="visually-hidden"
+              data-i18n="nouvel-onglet">
+              (nouvel onglet)
+            </span>
+
+          </a>
+
+        </li>
+
+        <li>
+
+          <a
+            href="https://www.instagram.com/"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            Instagram
+
+            <span
+              class="visually-hidden"
+              data-i18n="nouvel-onglet">
+              (nouvel onglet)
+            </span>
+
+          </a>
+
+        </li>
+
+      </ul>
+
+    </nav>
+
+    <p>© 2026 Althea Systems</p>
+
+  </footer>
 
 </body>
 </html>
