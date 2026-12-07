@@ -1,23 +1,26 @@
-
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 
 <head>
   <meta charset="UTF-8">
 
-  <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 
-  <meta name="referrer"
-        content="strict-origin-when-cross-origin">
+  <meta
+    name="referrer"
+    content="strict-origin-when-cross-origin">
 
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
 
   <title>Mon panier - Althea Systems</title>
 
-  <meta name="description"
-        content="Consultez votre panier de produits médicaux Althea Systems.">
+  <meta
+    name="description"
+    content="Consultez votre panier de produits médicaux Althea Systems.">
 
   <meta name="theme-color" content="#ffffff">
 
@@ -26,12 +29,10 @@
   <link rel="icon" href="img/logo _althea -systems (1).png">
 
   <script type="module" src="js/main.js"></script>
-
 </head>
 
 <body>
- 
-  
+
   <!-- Lien d'évitement -->
   <a
     class="evitement"
@@ -40,146 +41,247 @@
     Aller au contenu
   </a>
 
-  <!-- En-tête commun du site -->
+  <!-- En-tête -->
   <header class="entete">
 
+    <!-- Logo -->
     <a class="logo" href="index.html">
-      <img src="img/logo _althea -systems (1).png" alt="Althea Systems, accueil">
+      <img
+        src="img/logo _althea -systems (1).png"
+        alt="Althea Systems">
     </a>
 
-    <a class="panier" href="panier.html" aria-current="page">
-      Panier
-      <span class="visually-hidden">(0 article)</span>
+    <!-- Panier -->
+    <a
+      class="panier"
+      href="panier.html"
+      aria-current="page">
+
+      <span data-i18n="panier">
+        Panier
+      </span>
+
+      <span class="visually-hidden"></span>
     </a>
 
-    <button class="menu-bouton"
-            type="button"
-            aria-expanded="true"
-            aria-controls="menu-principal">
+    <!-- Bouton du menu -->
+    <button
+      class="menu-bouton"
+      type="button"
+      aria-expanded="true"
+      aria-controls="menu-principal"
+      data-i18n="menu">
       Menu
     </button>
 
     <!-- Recherche rapide -->
-    <form class="recherche"
-          role="search"
-          action="recherche.html"
-          method="get">
+    <form
+      class="recherche"
+      role="search"
+      action="recherche.html"
+      method="get">
 
-      <label for="q">Rechercher un produit</label>
+      <label
+        for="q"
+        data-i18n="recherche-label">
+        Rechercher un produit
+      </label>
 
-      <input id="q" name="q" type="search">
+      <input
+        id="q"
+        name="q"
+        type="search">
 
-      <button type="submit">Rechercher</button>
+      <button
+        type="submit"
+        data-i18n="recherche-bouton">
+        Rechercher
+      </button>
 
     </form>
 
     <!-- Navigation principale -->
-    <nav id="menu-principal"
-         class="menu"
-         aria-label="Menu principal">
+    <nav
+      id="menu-principal"
+      class="menu"
+      aria-label="Menu principal"
+      data-i18n-aria-label="menu-principal">
 
       <ul class="liste-reset">
 
         <li>
-          <a href="index.html">Accueil</a>
+          <a
+            href="index.html"
+            data-i18n="nav-accueil">
+            Accueil
+          </a>
         </li>
 
         <li>
-          <a href="categorie.html">Diagnostic</a>
+          <a
+            href="categorie.html"
+            data-i18n="nav-diagnostic">
+            Diagnostic
+          </a>
         </li>
 
         <li>
-          <a href="connexion.html">Se connecter</a>
+          <a
+            href="connexion.html"
+            data-i18n="nav-connexion">
+            Se connecter
+          </a>
         </li>
 
         <li>
-          <a href="inscription.html">S'inscrire</a>
+          <a
+            href="inscription.html"
+            data-i18n="nav-inscription">
+            S'inscrire
+          </a>
         </li>
 
         <li>
-          <a href="cgu.html">CGU</a>
+          <a
+            href="cgu.html"
+            data-i18n="nav-cgu">
+            CGU
+          </a>
         </li>
 
         <li>
-          <a href="mentions-legales.html">Mentions légales</a>
+          <a
+            href="mentions-legales.html"
+            data-i18n="nav-mentions">
+            Mentions légales
+          </a>
         </li>
 
         <li>
-          <a href="contact.html">Contact</a>
+          <a
+            href="contact.html"
+            data-i18n="nav-contact">
+            Contact
+          </a>
         </li>
 
         <li>
-          <a href="a-propos.html">À propos d'Althea Systems</a>
+          <a
+            href="a-propos.html"
+            data-i18n="nav-apropos">
+            À propos d'Althea Systems
+          </a>
         </li>
 
       </ul>
 
-      <!-- Sélection de la langue -->
+      <!-- Choix de la langue -->
       <p class="langues">
-        Langue :
 
-        <a href="panier.html"
-           lang="fr"
-           hreflang="fr"
-           aria-current="true">
+        <span data-i18n="langue">
+          Langue :
+        </span>
+
+        <a
+          href="?lang=fr"
+          data-lang="fr"
+          lang="fr"
+          hreflang="fr">
           Français
         </a>
 
-        <a href="en/panier.html"
-           lang="en"
-           hreflang="en">
+        <a
+          href="?lang=en"
+          data-lang="en"
+          lang="en"
+          hreflang="en">
           English
         </a>
 
-        <a href="ar/panier.html"
-           lang="ar"
-           hreflang="ar"
-           dir="rtl">
+        <a
+          href="?lang=ar"
+          data-lang="ar"
+          lang="ar"
+          hreflang="ar"
+          dir="rtl">
           العربية
         </a>
+
       </p>
 
     </nav>
 
   </header>
 
-  <!-- Contenu de la page Panier -->
-  <main id="contenu" class="contenu-panier">
+  <!-- Contenu principal -->
+  <main
+    id="contenu"
+    class="contenu-panier">
 
-    <h1 id="titre-panier" tabindex="-1">
+    <!-- Titre du panier -->
+    <h1
+      id="titre-panier"
+      tabindex="-1"
+      data-i18n="panier-titre">
       Mon panier
     </h1>
 
-    <!-- Message affiché uniquement lorsque le panier est vide -->
-    <p id="panier-vide" hidden>
+    <!-- Message si le panier est vide -->
+    <p
+      id="panier-vide"
+      data-i18n="panier-vide"
+      hidden>
       Votre panier est vide.
     </p>
 
-    <!-- Liste des articles générée en JavaScript -->
-    <ul id="lignes-panier" class="liste-reset">
+    <!-- Articles générés par JavaScript -->
+    <ul
+      id="lignes-panier"
+      class="liste-reset">
+
+      <!-- Les articles seront affichés par vue-panier.js -->
+
     </ul>
 
-    <!-- Montant total actualisé en JavaScript -->
-    <p class="total-panier" aria-live="polite">
-      Total TTC :
-      <strong id="total">0,00 €</strong>
+    <!-- Total actualisé par JavaScript -->
+    <p
+      class="total-panier"
+      aria-live="polite">
+
+      <span data-i18n="total-ttc">
+        Total TTC :
+      </span>
+
+      <strong id="total">
+        0,00 €
+      </strong>
+
     </p>
 
   </main>
 
-  <!-- Pied de page commun -->
+  <!-- Pied de page -->
   <footer class="pied">
 
-    <nav aria-label="Informations légales">
+    <!-- Informations légales -->
+    <nav
+      aria-label="Informations légales"
+      data-i18n-aria-label="footer-legales">
 
       <ul class="liste-reset">
 
         <li>
-          <a href="cgu.html">CGU</a>
+          <a
+            href="cgu.html"
+            data-i18n="nav-cgu">
+            CGU
+          </a>
         </li>
 
         <li>
-          <a href="mentions-legales.html">
+          <a
+            href="mentions-legales.html"
+            data-i18n="nav-mentions">
             Mentions légales
           </a>
         </li>
@@ -188,12 +290,17 @@
 
     </nav>
 
-    <nav aria-label="Contact">
+    <!-- Contact -->
+    <nav
+      aria-label="Contact"
+      data-i18n-aria-label="nav-contact">
 
       <ul class="liste-reset">
 
         <li>
-          <a href="contact.html">
+          <a
+            href="contact.html"
+            data-i18n="footer-contacter">
             Nous contacter
           </a>
         </li>
@@ -202,25 +309,44 @@
 
     </nav>
 
-    <nav aria-label="Réseaux sociaux">
+    <!-- Réseaux sociaux -->
+    <nav
+      aria-label="Réseaux sociaux"
+      data-i18n-aria-label="footer-reseaux">
 
       <ul class="liste-reset">
 
         <li>
-          <a href="https://www.linkedin.com/"
-             target="_blank"
-             rel="noopener noreferrer">
+          <a
+            href="https://www.linkedin.com/"
+            target="_blank"
+            rel="noopener noreferrer">
+
             LinkedIn
-            <span class="visually-hidden">(nouvel onglet)</span>
+
+            <span
+              class="visually-hidden"
+              data-i18n="nouvel-onglet">
+              (nouvel onglet)
+            </span>
+
           </a>
         </li>
 
         <li>
-          <a href="https://www.instagram.com/"
-             target="_blank"
-             rel="noopener noreferrer">
+          <a
+            href="https://www.instagram.com/"
+            target="_blank"
+            rel="noopener noreferrer">
+
             Instagram
-            <span class="visually-hidden">(nouvel onglet)</span>
+
+            <span
+              class="visually-hidden"
+              data-i18n="nouvel-onglet">
+              (nouvel onglet)
+            </span>
+
           </a>
         </li>
 

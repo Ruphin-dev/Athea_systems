@@ -1,19 +1,26 @@
-
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
+
 <head>
   <meta charset="UTF-8">
-   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 
-  <meta name="referrer"
-        content="strict-origin-when-cross-origin">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+
+  <meta
+    name="referrer"
+    content="strict-origin-when-cross-origin">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
 
   <title>Diagnostic - Althea Systems</title>
 
-  <meta name="description"
-        content="Découvrez notre sélection d'équipements médicaux de diagnostic pour les professionnels de santé et les particuliers.">
+  <meta
+    name="description"
+    content="Découvrez notre sélection d'équipements médicaux de diagnostic pour les professionnels de santé et les particuliers.">
 
   <meta name="theme-color" content="#ffffff">
 
@@ -22,12 +29,10 @@
   <link rel="icon" href="img/gants_examen_en_nitrile.jpg">
 
   <script type="module" src="js/main.js"></script>
-  
-
 </head>
 
 <body>
-  
+
   <!-- Lien d'évitement -->
   <a
     class="evitement"
@@ -36,252 +41,443 @@
     Aller au contenu
   </a>
 
-  <!-- <a class="evitement" href="#contenu">Aller au contenu</a> -->
-
+  <!-- En-tête -->
   <header class="entete">
 
+    <!-- Logo -->
     <a class="logo" href="index.html">
-      <img src="img/logo _althea -systems (1).png" alt="Althea Systems, accueil">
+      <img
+        src="img/gants_examen_en_nitrile.jpg"
+        alt="Althea Systems">
     </a>
 
+    <!-- Panier -->
     <a class="panier" href="panier.html">
-      Panier
-      <span class="visually-hidden">(4 articles)</span>
+      <span data-i18n="panier">
+        Panier
+      </span>
+
+      <span class="visually-hidden"></span>
     </a>
 
-    <button class="menu-bouton"
-            type="button"
-            aria-expanded="true"
-            aria-controls="menu-principal">
+    <!-- Bouton du menu -->
+    <button
+      class="menu-bouton"
+      type="button"
+      aria-expanded="true"
+      aria-controls="menu-principal"
+      data-i18n="menu">
       Menu
     </button>
 
-    <form class="recherche" role="search" action="recherche.html" method="get">
+    <!-- Recherche rapide -->
+    <form
+      class="recherche"
+      role="search"
+      action="recherche.html"
+      method="get">
 
-      <label for="q">Rechercher un produit</label>
+      <label
+        for="q"
+        data-i18n="recherche-label">
+        Rechercher un produit
+      </label>
 
-      <input id="q" name="q" type="search">
+      <input
+        id="q"
+        name="q"
+        type="search">
 
-      <button type="submit">Rechercher</button>
+      <button
+        type="submit"
+        data-i18n="recherche-bouton">
+        Rechercher
+      </button>
 
     </form>
 
-    <nav id="menu-principal"
-         class="menu"
-         aria-label="Menu principal">
+    <!-- Navigation principale -->
+    <nav
+      id="menu-principal"
+      class="menu"
+      aria-label="Menu principal"
+      data-i18n-aria-label="menu-principal">
 
       <ul class="liste-reset">
 
         <li>
-          <a href="index.html">Accueil</a>
+          <a
+            href="index.html"
+            data-i18n="nav-accueil">
+            Accueil
+          </a>
         </li>
 
         <li>
-          <a href="categorie.html" aria-current="page">Diagnostic</a>
+          <a
+            href="categorie.html"
+            aria-current="page"
+            data-i18n="nav-diagnostic">
+            Diagnostic
+          </a>
         </li>
 
         <li>
-          <a href="connexion.html">Se connecter</a>
+          <a
+            href="connexion.html"
+            data-i18n="nav-connexion">
+            Se connecter
+          </a>
         </li>
 
         <li>
-          <a href="inscription.html">S'inscrire</a>
+          <a
+            href="inscription.html"
+            data-i18n="nav-inscription">
+            S'inscrire
+          </a>
         </li>
 
         <li>
-          <a href="cgu.html">CGU</a>
+          <a
+            href="cgu.html"
+            data-i18n="nav-cgu">
+            CGU
+          </a>
         </li>
 
         <li>
-          <a href="mentions-legales.html">Mentions légales</a>
+          <a
+            href="mentions-legales.html"
+            data-i18n="nav-mentions">
+            Mentions légales
+          </a>
         </li>
 
         <li>
-          <a href="contact.html">Contact</a>
+          <a
+            href="contact.html"
+            data-i18n="nav-contact">
+            Contact
+          </a>
         </li>
 
         <li>
-          <a href="a-propos.html">À propos d'Althea Systems</a>
+          <a
+            href="a-propos.html"
+            data-i18n="nav-apropos">
+            À propos d'Althea Systems
+          </a>
         </li>
 
       </ul>
 
+      <!-- Choix de la langue -->
       <p class="langues">
-        Langue :
 
-        <a href="categorie.html"
-           lang="fr"
-           hreflang="fr"
-           aria-current="true">Français</a>
+        <span data-i18n="langue">
+          Langue :
+        </span>
 
-        <a href="en/categorie.html"
-           lang="en"
-           hreflang="en">English</a>
+        <a
+          href="?lang=fr"
+          data-lang="fr"
+          lang="fr"
+          hreflang="fr">
+          Français
+        </a>
 
-        <a href="ar/categorie.html"
-           lang="ar"
-           hreflang="ar"
-           dir="rtl">العربية</a>
+        <a
+          href="?lang=en"
+          data-lang="en"
+          lang="en"
+          hreflang="en">
+          English
+        </a>
+
+        <a
+          href="?lang=ar"
+          data-lang="ar"
+          lang="ar"
+          hreflang="ar"
+          dir="rtl">
+          العربية
+        </a>
+
       </p>
 
     </nav>
 
   </header>
 
+  <!-- Contenu principal -->
   <main id="contenu">
 
     <!-- Bandeau de présentation de la catégorie -->
     <section class="bandeau">
 
-      <img src="img/tensiometre_vu_de _cote.jpg" 
-           alt=""
-           width="1280"
-           height="720">
+      <img
+        src="img/tensiometre_vu_de _cote.jpg"
+        alt=""
+        width="1280"
+        height="720">
 
-      <h1>Diagnostic</h1>
+      <h1 data-i18n="nav-diagnostic">
+        Diagnostic
+      </h1>
 
     </section>
 
-    <p class="description-categorie">
-      Découvrez notre gamme d'équipements médicaux de diagnostic,
-      conçus pour mesurer et surveiller différents indicateurs de santé.
-      Nous proposons une sélection de produits destinés aux professionnels
-      de santé ainsi qu'aux particuliers.
+    <!-- Description de la catégorie -->
+    <p
+      class="description-categorie"
+      data-i18n="categorie-description">
+      Découvrez notre gamme d'équipements médicaux
+      de diagnostic, conçus pour mesurer et surveiller
+      différents indicateurs de santé.
+      Nous proposons une sélection de produits destinés
+      aux professionnels de santé ainsi qu'aux particuliers.
     </p>
 
-    <section class="categorie-produits"
-             aria-labelledby="titre-produits">
+    <!-- Catalogue des produits -->
+    <section
+      class="categorie-produits"
+      aria-labelledby="titre-produits">
 
-      <h2 id="titre-produits">Les produits de la catégorie</h2>
+      <h2
+        id="titre-produits"
+        data-i18n="categorie-produits">
+        Les produits de la catégorie
+      </h2>
 
+      <!-- Filtres et tri -->
+      <div class="filtre">
 
-      
-<div class="filtre">
+        <!-- Filtre de disponibilité -->
+        <label>
 
-  <label>
-    <input
-      type="checkbox"
-      id="dispo-seulement">
+          <input
+            type="checkbox"
+            id="dispo-seulement">
 
-    Disponibles seulement
-  </label>
+          <span data-i18n="dispo-seulement">
+            Disponibles seulement
+          </span>
 
-  <div class="filtre-tri">
+        </label>
 
-    <label for="choix-tri">
-      Trier par
-    </label>
+        <!-- Choix du tri -->
+        <div class="filtre-tri">
 
-    <select id="choix-tri" name="tri">
+          <label
+            for="choix-tri"
+            data-i18n="trier-par">
+            Trier par
+          </label>
 
-      <option value="recommande">
-        Recommandé
-      </option>
+          <select
+            id="choix-tri"
+            name="tri">
 
-      <option value="prix-croissant">
-        Prix croissant
-      </option>
+            <option
+              value="recommande"
+              data-i18n="tri-recommande">
+              Recommandé
+            </option>
 
-      <option value="prix-decroissant">
-        Prix décroissant
-      </option>
+            <option
+              value="prix-croissant"
+              data-i18n="tri-prix-asc">
+              Prix croissant
+            </option>
 
-    </select>
+            <option
+              value="prix-decroissant"
+              data-i18n="tri-prix-desc">
+              Prix décroissant
+            </option>
 
-  </div>
+          </select>
 
-  <p id="nb-produits" aria-live="polite"></p>
+        </div>
 
-</div>
+        <!-- Nombre de produits trouvé -->
+        <p
+          id="nb-produits"
+          aria-live="polite">
+        </p>
 
+      </div>
 
+      <!-- Liste créée dynamiquement par JavaScript -->
+      <ul
+        id="liste-produits"
+        class="produits liste-reset">
 
-      <ul id="liste-produits" class="produits liste-reset">
-
-          <!-- Les cartes produits seront créées par JavaScript -->
+        <!-- Les cartes produits seront créées par JavaScript -->
 
       </ul>
 
-        <nav class="pagination" aria-label="Pagination">
+      <!-- Pagination -->
+      <nav
+        class="pagination"
+        aria-label="Pagination"
+        data-i18n-aria-label="pagination-label">
 
         <ul class="liste-reset">
 
-            <li>
-            <a href="categorie.html?page=1" aria-current="page">
-                <span class="visually-hidden">Page </span>1
-            </a>
-            </li>
+          <li>
+            <a
+              href="categorie.html?page=1"
+              aria-current="page">
 
-            <li>
+              <span
+                class="visually-hidden"
+                data-i18n="pagination-page">
+                Page
+              </span>
+
+              1
+
+            </a>
+          </li>
+
+          <li>
             <a href="categorie.html?page=2">
-                <span class="visually-hidden">Page </span>2
-            </a>
-            </li>
 
-            <li>
+              <span
+                class="visually-hidden"
+                data-i18n="pagination-page">
+                Page
+              </span>
+
+              2
+
+            </a>
+          </li>
+
+          <li>
             <a href="categorie.html?page=3">
-                <span class="visually-hidden">Page </span>3
-            </a>
-            </li>
 
-            <li>
-            <a href="categorie.html?page=2">
-                Suivant
+              <span
+                class="visually-hidden"
+                data-i18n="pagination-page">
+                Page
+              </span>
+
+              3
+
             </a>
-            </li>
+          </li>
+
+          <li>
+            <a
+              href="categorie.html?page=2"
+              data-i18n="suivant">
+              Suivant
+            </a>
+          </li>
 
         </ul>
 
-        </nav>
-
+      </nav>
 
     </section>
 
   </main>
 
+  <!-- Pied de page -->
   <footer class="pied">
 
-    <nav aria-label="Informations légales">
+    <!-- Informations légales -->
+    <nav
+      aria-label="Informations légales"
+      data-i18n-aria-label="footer-legales">
+
       <ul class="liste-reset">
+
         <li>
-          <a href="cgu.html">CGU</a>
+          <a
+            href="cgu.html"
+            data-i18n="nav-cgu">
+            CGU
+          </a>
         </li>
+
         <li>
-          <a href="mentions-legales.html">Mentions légales</a>
+          <a
+            href="mentions-legales.html"
+            data-i18n="nav-mentions">
+            Mentions légales
+          </a>
         </li>
+
       </ul>
+
     </nav>
 
-    <nav aria-label="Contact">
+    <!-- Contact -->
+    <nav
+      aria-label="Contact"
+      data-i18n-aria-label="nav-contact">
+
       <ul class="liste-reset">
+
         <li>
-          <a href="contact.html">Nous contacter</a>
+          <a
+            href="contact.html"
+            data-i18n="footer-contacter">
+            Nous contacter
+          </a>
         </li>
+
       </ul>
+
     </nav>
 
-    <nav aria-label="Réseaux sociaux">
-      <ul class="liste-reset">
-        
-<li>
-  <a href="https://www.linkedin.com/"
-     target="_blank"
-     rel="noopener noreferrer">
-    LinkedIn
-    <span class="visually-hidden">(nouvel onglet)</span>
-  </a>
-</li>
+    <!-- Réseaux sociaux -->
+    <nav
+      aria-label="Réseaux sociaux"
+      data-i18n-aria-label="footer-reseaux">
 
-<li>
-  <a href="https://www.instagram.com/"
-     target="_blank"
-     rel="noopener noreferrer">
-    Instagram
-    <span class="visually-hidden">(nouvel onglet)</span>
-  </a>
-</li>
+      <ul class="liste-reset">
+
+        <li>
+          <a
+            href="https://www.linkedin.com/"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            LinkedIn
+
+            <span
+              class="visually-hidden"
+              data-i18n="nouvel-onglet">
+              (nouvel onglet)
+            </span>
+
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="https://www.instagram.com/"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            Instagram
+
+            <span
+              class="visually-hidden"
+              data-i18n="nouvel-onglet">
+              (nouvel onglet)
+            </span>
+
+          </a>
+        </li>
 
       </ul>
+
     </nav>
 
     <p>© 2026 Althea Systems</p>

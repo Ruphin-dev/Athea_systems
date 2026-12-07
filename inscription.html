@@ -1,19 +1,27 @@
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
+
 <head>
   <meta charset="UTF-8">
-   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 
-  <meta name="referrer"
-        content="strict-origin-when-cross-origin">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+
+  <meta
+    name="referrer"
+    content="strict-origin-when-cross-origin">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
 
   <title>Créer un compte - Althea Systems</title>
 
-  <meta name="description"
-        content="Créez votre compte Althea Systems pour accéder à votre espace personnel et à nos produits médicaux.">
+  <meta
+    name="description"
+    content="Créez votre compte Althea Systems pour accéder à votre espace personnel et à nos produits médicaux.">
 
   <meta name="theme-color" content="#ffffff">
 
@@ -21,13 +29,11 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="img/logo _althea -systems (1).png">
 
-<script type="module" src="js/main.js"></script>
-
+  <script type="module" src="js/main.js"></script>
 </head>
 
 <body>
 
-  
   <!-- Lien d'évitement -->
   <a
     class="evitement"
@@ -36,113 +42,199 @@
     Aller au contenu
   </a>
 
+  <!-- En-tête -->
   <header class="entete">
 
+    <!-- Logo -->
     <a class="logo" href="index.html">
-      <img src="img/logo _althea -systems (1).png" alt="Althea Systems, accueil">
+      <img
+        src="img/logo _althea -systems (1).png"
+        alt="Althea Systems">
     </a>
 
+    <!-- Panier -->
     <a class="panier" href="panier.html">
-      Panier
-      <span class="visually-hidden">(4 articles)</span>
+      <span data-i18n="panier">
+        Panier
+      </span>
+      <span class="visually-hidden"></span>
     </a>
 
-    <button class="menu-bouton"
-            type="button"
-            aria-expanded="true"
-            aria-controls="menu-principal">
+    <!-- Bouton du menu -->
+    <button
+      class="menu-bouton"
+      type="button"
+      aria-expanded="true"
+      aria-controls="menu-principal"
+      data-i18n="menu">
       Menu
     </button>
 
-    <form class="recherche"
-          role="search"
-          action="recherche.html"
-          method="post">
+    <!-- Recherche rapide -->
+    <form
+      class="recherche"
+      role="search"
+      action="recherche.html"
+      method="get">
 
-      <label for="q">Rechercher un produit</label>
+      <label
+        for="q"
+        data-i18n="recherche-label">
+        Rechercher un produit
+      </label>
 
-      <input id="q" name="q" type="search">
+      <input
+        id="q"
+        name="q"
+        type="search">
 
-      <button type="submit">Rechercher</button>
-
+      <button
+        type="submit"
+        data-i18n="recherche-bouton">
+        Rechercher
+      </button>
     </form>
 
-    <nav id="menu-principal"
-         class="menu"
-         aria-label="Menu principal">
+    <!-- Navigation principale -->
+    <nav
+      id="menu-principal"
+      class="menu"
+      aria-label="Menu principal"
+      data-i18n-aria-label="menu-principal">
 
       <ul class="liste-reset">
 
         <li>
-          <a href="index.html">Accueil</a>
+          <a
+            href="index.html"
+            data-i18n="nav-accueil">
+            Accueil
+          </a>
         </li>
 
         <li>
-          <a href="categorie.html">Diagnostic</a>
+          <a
+            href="categorie.html"
+            data-i18n="nav-diagnostic">
+            Diagnostic
+          </a>
         </li>
 
         <li>
-          <a href="connexion.html">Se connecter</a>
+          <a
+            href="connexion.html"
+            data-i18n="nav-connexion">
+            Se connecter
+          </a>
         </li>
 
         <li>
-          <a href="inscription.html"
-             aria-current="page">S'inscrire</a>
+          <a
+            href="inscription.html"
+            aria-current="page"
+            data-i18n="nav-inscription">
+            S'inscrire
+          </a>
         </li>
 
         <li>
-          <a href="cgu.html">CGU</a>
+          <a
+            href="cgu.html"
+            data-i18n="nav-cgu">
+            CGU
+          </a>
         </li>
 
         <li>
-          <a href="mentions-legales.html">Mentions légales</a>
+          <a
+            href="mentions-legales.html"
+            data-i18n="nav-mentions">
+            Mentions légales
+          </a>
         </li>
 
         <li>
-          <a href="contact.html">Contact</a>
+          <a
+            href="contact.html"
+            data-i18n="nav-contact">
+            Contact
+          </a>
         </li>
 
         <li>
-          <a href="a-propos.html">
+          <a
+            href="a-propos.html"
+            data-i18n="nav-apropos">
             À propos d'Althea Systems
           </a>
         </li>
 
       </ul>
 
+      <!-- Sélecteur de langue -->
       <p class="langues">
-        Langue :
 
-        <a href="inscription.html"
-           lang="fr"
-           hreflang="fr"
-           aria-current="true">Français</a>
+        <span data-i18n="langue">
+          Langue :
+        </span>
 
-        <a href="en/inscription.html"
-           lang="en"
-           hreflang="en">English</a>
+        <a
+          href="?lang=fr"
+          data-lang="fr"
+          lang="fr"
+          hreflang="fr">
+          Français
+        </a>
 
-        <a href="ar/inscription.html"
-           lang="ar"
-           hreflang="ar"
-           dir="rtl">العربية</a>
+        <a
+          href="?lang=en"
+          data-lang="en"
+          lang="en"
+          hreflang="en">
+          English
+        </a>
+
+        <a
+          href="?lang=ar"
+          data-lang="ar"
+          lang="ar"
+          hreflang="ar"
+          dir="rtl">
+          العربية
+        </a>
+
       </p>
 
     </nav>
 
   </header>
 
+  <!-- Contenu principal -->
   <main id="contenu">
 
-    <h1>Créer un compte</h1>
+    <h1 data-i18n="inscription-titre">
+      Créer un compte
+    </h1>
 
-    <form class="formulaire"
-          action="inscription.html"
-          method="post">
+    <!-- Formulaire d'inscription -->
+    <form
+      class="formulaire"
+      action="inscription.html"
+      method="post">
 
+      <!-- Résumé des erreurs accessible au clavier -->
+      <div
+        class="resume-erreurs"
+        tabindex="-1"
+        hidden>
+      </div>
+
+      <!-- Prénom -->
       <div class="champ">
 
-        <label for="inscription-prenom">
+        <label
+          for="inscription-prenom"
+          data-i18n="inscription-prenom">
           Prénom (obligatoire)
         </label>
 
@@ -155,15 +247,19 @@
           required
           aria-describedby="erreur-prenom">
 
-        <span class="erreur" id="erreur-prenom">
-          Saisissez votre prénom.
+        <span
+          class="erreur"
+          id="erreur-prenom">
         </span>
 
       </div>
 
+      <!-- Nom -->
       <div class="champ">
 
-        <label for="inscription-nom">
+        <label
+          for="inscription-nom"
+          data-i18n="inscription-nom">
           Nom (obligatoire)
         </label>
 
@@ -176,15 +272,19 @@
           required
           aria-describedby="erreur-nom">
 
-        <span class="erreur" id="erreur-nom">
-          Saisissez votre nom.
+        <span
+          class="erreur"
+          id="erreur-nom">
         </span>
 
       </div>
 
+      <!-- Adresse e-mail -->
       <div class="champ">
 
-        <label for="inscription-email">
+        <label
+          for="inscription-email"
+          data-i18n="form-email">
           Adresse e-mail (obligatoire)
         </label>
 
@@ -197,15 +297,19 @@
           required
           aria-describedby="erreur-inscription-email">
 
-        <span class="erreur" id="erreur-inscription-email">
-          Saisissez une adresse e-mail valide.
+        <span
+          class="erreur"
+          id="erreur-inscription-email">
         </span>
 
       </div>
 
+      <!-- Mot de passe -->
       <div class="champ">
 
-        <label for="inscription-mdp">
+        <label
+          for="inscription-mdp"
+          data-i18n="form-mdp">
           Mot de passe (obligatoire)
         </label>
 
@@ -214,23 +318,93 @@
           name="motDePasse"
           type="password"
           autocomplete="new-password"
-          minlength="12"
+          minlength="8"
           required
-          aria-describedby="aide-mdp erreur-inscription-mdp">
+          aria-describedby="regles-mdp erreur-inscription-mdp">
 
-        <span class="aide" id="aide-mdp">
-          Votre mot de passe doit contenir au moins 12 caractères.
-        </span>
+        <!-- Cinq règles de sécurité -->
+        <ul
+          id="regles-mdp"
+          class="regles"
+          aria-label="Règles du mot de passe"
+          data-i18n-aria-label="regles-mdp-label">
 
-        <span class="erreur" id="erreur-inscription-mdp">
-          Le mot de passe doit contenir au moins 12 caractères.
+          <li data-regle="regle-longueur">
+
+            <span data-i18n="regle-longueur">
+              8 caractères ou plus
+            </span>
+
+            <span class="visually-hidden">
+              manquant
+            </span>
+
+          </li>
+
+          <li data-regle="regle-majuscule">
+
+            <span data-i18n="regle-majuscule">
+              une majuscule
+            </span>
+
+            <span class="visually-hidden">
+              manquant
+            </span>
+
+          </li>
+
+          <li data-regle="regle-minuscule">
+
+            <span data-i18n="regle-minuscule">
+              une minuscule
+            </span>
+
+            <span class="visually-hidden">
+              manquant
+            </span>
+
+          </li>
+
+          <li data-regle="regle-chiffre">
+
+            <span data-i18n="regle-chiffre">
+              un chiffre
+            </span>
+
+            <span class="visually-hidden">
+              manquant
+            </span>
+
+          </li>
+
+          <li data-regle="regle-special">
+
+            <span data-i18n="regle-special">
+              un caractère spécial
+            </span>
+
+            <span class="visually-hidden">
+              manquant
+            </span>
+
+          </li>
+
+        </ul>
+
+        <!-- Message d'erreur du mot de passe -->
+        <span
+          class="erreur"
+          id="erreur-inscription-mdp">
         </span>
 
       </div>
 
+      <!-- Confirmation du mot de passe -->
       <div class="champ">
 
-        <label for="confirmation-mdp">
+        <label
+          for="confirmation-mdp"
+          data-i18n="form-confirmation">
           Confirmer le mot de passe (obligatoire)
         </label>
 
@@ -239,16 +413,18 @@
           name="confirmationMotDePasse"
           type="password"
           autocomplete="new-password"
-          minlength="12"
+          minlength="8"
           required
           aria-describedby="erreur-confirmation-mdp">
 
-        <span class="erreur" id="erreur-confirmation-mdp">
-          Confirmez votre mot de passe avec au moins 12 caractères.
+        <span
+          class="erreur"
+          id="erreur-confirmation-mdp">
         </span>
 
       </div>
 
+      <!-- Acceptation des CGU -->
       <div class="acceptation">
 
         <div class="case-ligne">
@@ -262,81 +438,158 @@
             aria-describedby="erreur-cgu">
 
           <label for="acceptation-cgu">
-            J'accepte les
-            <a href="cgu.html">conditions générales d'utilisation</a>
-            (obligatoire)
+
+            <span data-i18n="form-cgu-avant">
+              J'accepte les
+            </span>
+
+            <a
+              href="cgu.html"
+              data-i18n="form-cgu-lien">
+              conditions générales d'utilisation
+            </a>
+
+            <span data-i18n="form-cgu-apres">
+              (obligatoire)
+            </span>
+
           </label>
 
         </div>
 
-        <span class="erreur" id="erreur-cgu">
-          Vous devez accepter les CGU pour créer un compte.
+        <span
+          class="erreur"
+          id="erreur-cgu">
         </span>
 
       </div>
 
-      <button type="submit">
+      <!-- Confirmation après validation -->
+      <p
+        id="etat-inscription"
+        class="etat-formulaire"
+        role="status"
+        hidden>
+      </p>
+
+      <!-- Bouton d'inscription -->
+      <button
+        type="submit"
+        data-i18n="inscription-bouton">
         Créer mon compte
       </button>
 
+      <!-- Lien vers la connexion -->
       <p>
-        Vous avez déjà un compte ?
-        <a href="connexion.html">
+
+        <span data-i18n="inscription-deja-compte">
+          Vous avez déjà un compte ?
+        </span>
+
+        <a
+          href="connexion.html"
+          data-i18n="nav-connexion">
           Se connecter
         </a>
+
       </p>
 
     </form>
 
   </main>
 
+  <!-- Pied de page -->
   <footer class="pied">
 
-    <nav aria-label="Informations légales">
+    <!-- Informations légales -->
+    <nav
+      aria-label="Informations légales"
+      data-i18n-aria-label="footer-legales">
+
       <ul class="liste-reset">
+
         <li>
-          <a href="cgu.html">CGU</a>
+          <a
+            href="cgu.html"
+            data-i18n="nav-cgu">
+            CGU
+          </a>
         </li>
+
         <li>
-          <a href="mentions-legales.html">
+          <a
+            href="mentions-legales.html"
+            data-i18n="nav-mentions">
             Mentions légales
           </a>
         </li>
+
       </ul>
+
     </nav>
 
-    <nav aria-label="Contact">
+    <!-- Contact -->
+    <nav
+      aria-label="Contact"
+      data-i18n-aria-label="nav-contact">
+
       <ul class="liste-reset">
+
         <li>
-          <a href="contact.html">
+          <a
+            href="contact.html"
+            data-i18n="footer-contacter">
             Nous contacter
           </a>
         </li>
+
       </ul>
+
     </nav>
 
-    <nav aria-label="Réseaux sociaux">
-      <ul class="liste-reset">
-        
-<li>
-  <a href="https://www.linkedin.com/"
-     target="_blank"
-     rel="noopener noreferrer">
-    LinkedIn
-    <span class="visually-hidden">(nouvel onglet)</span>
-  </a>
-</li>
+    <!-- Réseaux sociaux -->
+    <nav
+      aria-label="Réseaux sociaux"
+      data-i18n-aria-label="footer-reseaux">
 
-<li>
-  <a href="https://www.instagram.com/"
-     target="_blank"
-     rel="noopener noreferrer">
-    Instagram
-    <span class="visually-hidden">(nouvel onglet)</span>
-  </a>
-</li>
+      <ul class="liste-reset">
+
+        <li>
+          <a
+            href="https://www.linkedin.com/"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            LinkedIn
+
+            <span
+              class="visually-hidden"
+              data-i18n="nouvel-onglet">
+              (nouvel onglet)
+            </span>
+
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="https://www.instagram.com/"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            Instagram
+
+            <span
+              class="visually-hidden"
+              data-i18n="nouvel-onglet">
+              (nouvel onglet)
+            </span>
+
+          </a>
+        </li>
 
       </ul>
+
     </nav>
 
     <p>© 2026 Althea Systems</p>

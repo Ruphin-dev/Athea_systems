@@ -1,44 +1,53 @@
+
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
+
 <head>
   <meta charset="UTF-8">
-   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 
-  <meta name="referrer"
-        content="strict-origin-when-cross-origin">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+
+  <meta
+    name="referrer"
+    content="strict-origin-when-cross-origin">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
 
   <title>Tensiomètre électronique de bras - Althea Systems</title>
 
-  <meta name="description"
-        content="Découvrez notre tensiomètre électronique de bras pour mesurer facilement votre tension artérielle.">
+  <meta
+    name="description"
+    content="Découvrez notre tensiomètre électronique de bras pour mesurer facilement votre tension artérielle.">
 
-  <meta property="og:title"
-        content="Tensiomètre électronique de bras - Althea Systems">
+  <meta
+    property="og:title"
+    content="Tensiomètre électronique de bras - Althea Systems">
 
-  <meta property="og:description"
-        content="Découvrez notre tensiomètre de bras pour mesurer et surveiller votre pression artérielle.">
+  <meta
+    property="og:description"
+    content="Découvrez notre tensiomètre de bras pour mesurer et surveiller votre pression artérielle.">
 
-  <meta property="og:image"
-         content="https://raw.githubusercontent.com/Ruphin-dev/Althea_Systems/main/Althea-front/img/tensiometre_bras.jpg"> -->
+  <meta
+    property="og:image"
+    content="https://raw.githubusercontent.com/Ruphin-dev/Althea_Systems/main/Althea-front/img/tensiometre_bras.jpg">
 
   <meta property="og:type" content="product">
-
   <meta name="theme-color" content="#ffffff">
 
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="img/logo _althea -systems (1).png">
 
-<script type="module" src="js/main.js"></script>
-
+  <script type="module" src="js/main.js"></script>
 </head>
 
 <body>
 
-  
-   <!-- Lien d'évitement -->
+  <!-- Lien d'évitement -->
   <a
     class="evitement"
     href="#contenu"
@@ -46,359 +55,522 @@
     Aller au contenu
   </a>
 
+  <!-- En-tête -->
   <header class="entete">
 
     <a class="logo" href="index.html">
-      <img src="img/logo _althea -systems (1).png" alt="Althea Systems, accueil">
+      <img src="img/logo _althea -systems (1).png" alt="Althea Systems">
     </a>
 
+    <!-- Panier -->
     <a class="panier" href="panier.html">
-      Panier
-      <span class="visually-hidden">(4 articles)</span>
+      <span data-i18n="panier">Panier</span>
+      <span class="visually-hidden"></span>
     </a>
 
-    <button class="menu-bouton"
-            type="button"
-            aria-expanded="true"
-            aria-controls="menu-principal">
+    <!-- Bouton du menu -->
+    <button
+      class="menu-bouton"
+      type="button"
+      aria-expanded="true"
+      aria-controls="menu-principal"
+      data-i18n="menu">
       Menu
     </button>
 
-    <form class="recherche" role="search" action="recherche.html" method="get">
+    <!-- Recherche rapide -->
+    <form
+      class="recherche"
+      role="search"
+      action="recherche.html"
+      method="get">
 
-      <label for="q">Rechercher un produit</label>
+      <label
+        for="q"
+        data-i18n="recherche-label">
+        Rechercher un produit
+      </label>
 
       <input id="q" name="q" type="search">
 
-      <button type="submit">Rechercher</button>
-
+      <button
+        type="submit"
+        data-i18n="recherche-bouton">
+        Rechercher
+      </button>
     </form>
 
-    <nav id="menu-principal"
-         class="menu"
-         aria-label="Menu principal">
+    <!-- Navigation principale -->
+    <nav
+      id="menu-principal"
+      class="menu"
+      aria-label="Menu principal"
+      data-i18n-aria-label="menu-principal">
 
       <ul class="liste-reset">
 
         <li>
-          <a href="index.html">Accueil</a>
+          <a href="index.html" data-i18n="nav-accueil">
+            Accueil
+          </a>
         </li>
 
         <li>
-          <a href="categorie.html">Diagnostic</a>
+          <a href="categorie.html" data-i18n="nav-diagnostic">
+            Diagnostic
+          </a>
         </li>
 
         <li>
-          <a href="connexion.html">Se connecter</a>
+          <a href="connexion.html" data-i18n="nav-connexion">
+            Se connecter
+          </a>
         </li>
 
         <li>
-          <a href="inscription.html">S'inscrire</a>
+          <a href="inscription.html" data-i18n="nav-inscription">
+            S'inscrire
+          </a>
         </li>
 
         <li>
-          <a href="cgu.html">CGU</a>
+          <a href="cgu.html" data-i18n="nav-cgu">
+            CGU
+          </a>
         </li>
 
         <li>
-          <a href="mentions-legales.html">Mentions légales</a>
+          <a href="mentions-legales.html" data-i18n="nav-mentions">
+            Mentions légales
+          </a>
         </li>
 
         <li>
-          <a href="contact.html">Contact</a>
+          <a href="contact.html" data-i18n="nav-contact">
+            Contact
+          </a>
         </li>
 
         <li>
-          <a href="a-propos.html">À propos d'Althea Systems</a>
+          <a href="a-propos.html" data-i18n="nav-apropos">
+            À propos d'Althea Systems
+          </a>
         </li>
 
       </ul>
 
+      <!-- Choix de la langue -->
       <p class="langues">
-        Langue :
 
-        <a href="produit.html"
-           lang="fr"
-           hreflang="fr"
-           aria-current="true">Français</a>
+        <span data-i18n="langue">Langue :</span>
 
-        <a href="en/produit.html"
-           lang="en"
-           hreflang="en">English</a>
+        <a
+          href="?lang=fr"
+          data-lang="fr"
+          lang="fr"
+          hreflang="fr">
+          Français
+        </a>
 
-        <a href="ar/produit.html"
-           lang="ar"
-           hreflang="ar"
-           dir="rtl">العربية</a>
+        <a
+          href="?lang=en"
+          data-lang="en"
+          lang="en"
+          hreflang="en">
+          English
+        </a>
+
+        <a
+          href="?lang=ar"
+          data-lang="ar"
+          lang="ar"
+          hreflang="ar"
+          dir="rtl">
+          العربية
+        </a>
+
       </p>
 
     </nav>
 
   </header>
 
+  <!-- Contenu principal -->
   <main id="contenu">
 
-    <nav class="ariane" aria-label="Fil d'Ariane">
+    <!-- Fil d'Ariane -->
+    <nav
+      class="ariane"
+      aria-label="Fil d'Ariane"
+      data-i18n-aria-label="fil-ariane">
 
       <ol class="liste-reset">
 
         <li>
-          <a href="index.html">Accueil</a>
+          <a href="index.html" data-i18n="nav-accueil">
+            Accueil
+          </a>
         </li>
 
         <li>
-          <a href="catalogue.html">Diagnostic</a>
+          <a href="categorie.html" data-i18n="nav-diagnostic">
+            Diagnostic
+          </a>
         </li>
 
         <li>
-          <a href="produit.html" aria-current="page">
+          <a
+            href="produit.html?id=tensiometre-bras"
+            aria-current="page"
+            data-i18n="produit-nom-tensiometre-bras">
             Tensiomètre électronique de bras
           </a>
         </li>
 
       </ol>
-
     </nav>
 
+    <!-- Fiche produit -->
+    <article class="fiche" data-id="tensiometre-bras">
 
-<article class="fiche" data-id="tensiometre-electronique-bras">
-  
-  <div class="fiche-images">
+      <!-- Galerie du produit -->
+      <div class="fiche-images">
 
-    
-<section class="illustrations" aria-label="Photos du produit">
+        <section
+          class="illustrations"
+          aria-label="Photos du produit"
+          data-i18n-aria-label="fiche-photos">
 
-  <ul class="defile galerie liste-reset"
-      tabindex="0"
-      aria-label="Photos du produit, à faire défiler">
+          <ul
+            class="defile galerie liste-reset"
+            tabindex="0"
+            aria-label="Photos du produit, à faire défiler"
+            data-i18n-aria-label="fiche-galerie">
 
-    <li>
-      <img
-        src="img/tensiometre_de _bras _avec _brassard _et manometre.webp" 
-        srcset="img/tensiometre_de _bras _avec _brassard _et manometre.webp,
-                img/tensiometre_de _bras _avec _brassard _et manometre.webp"
-        sizes="(min-width: 64rem) 50vw, 100vw"
-        alt="Tensiomètre de bras avec brassard et manomètre"
-        width="400"
-        height="400">
-    </li>
+            <li>
+              <img
+                src="img/tensiometre_de _bras _avec _brassard _et manometre.webp"
+                srcset="img/tensiometre_de _bras _avec _brassard _et manometre.webp,
+                        img/tensiometre_de _bras _avec _brassard _et manometre.webp"
+                sizes="(min-width: 64rem) 50vw, 100vw"
+                alt="Tensiomètre de bras avec brassard et manomètre"
+                width="400"
+                height="400">
+            </li>
 
-    <li>
-      <img
-        src="img/tensiometre_vu_de _cote.jpg" 
-        srcset="img/tensiometre_vu_de _cote.jpg,
-                img/tensiometre_vu_de _cote.jpg"
-        sizes="(min-width: 64rem) 50vw, 100vw"
-        alt="Tensiomètre manuel avec cadran à aiguille"
-        width="400"
-        height="400"
-        loading="lazy">
-    </li>
+            <li>
+              <img
+                src="img/tensiometre_vu_de _cote.jpg"
+                srcset="img/tensiometre_vu_de _cote.jpg,
+                        img/tensiometre_vu_de _cote.jpg"
+                sizes="(min-width: 64rem) 50vw, 100vw"
+                alt="Tensiomètre manuel avec cadran à aiguille"
+                width="400"
+                height="400"
+                loading="lazy">
+            </li>
 
-    <li>
-      <img
-        src="img/tensiometre_vu_de_ face.jpg"
-        srcset="img/tensiometre_vu_de_ face.jpg,
-                img/tensiometre_vu_de_ face.jpg"
-        sizes="(min-width: 64rem) 50vw, 100vw"
-        alt="Tensiomètre avec brassard et poire de gonflage"
-        width="400"
-        height="400"
-        loading="lazy">
-    </li>
+            <li>
+              <img
+                src="img/tensiometre_vu_de_ face.jpg"
+                srcset="img/tensiometre_vu_de_ face.jpg,
+                        img/tensiometre_vu_de_ face.jpg"
+                sizes="(min-width: 64rem) 50vw, 100vw"
+                alt="Tensiomètre avec brassard et poire de gonflage"
+                width="400"
+                height="400"
+                loading="lazy">
+            </li>
 
-  </ul>
+          </ul>
 
-</section>
+        </section>
 
+      </div>
 
-  </div>
+      <!-- Informations du produit -->
+      <div class="fiche-infos">
 
-  <div class="fiche-infos">
+        <h1 data-i18n="produit-nom-tensiometre-bras">
+          Tensiomètre électronique de bras
+        </h1>
 
-    <h1>Tensiomètre électronique de bras</h1>
+        <p class="prix-fiche">
+          <data value="89.90">89,90 €</data>
+          <span data-i18n="prix-ttc">TTC</span>
+        </p>
 
-    <p class="prix-fiche">
-      <data value="49.90">49,90 €</data> TTC
-    </p>
+        <p
+          class="stock stock-rupture"
+          data-i18n="dispo-rupture">
+          Disponibilité : en rupture de stock
+        </p>
 
-    <p class="stock stock-rupture">
-      Disponibilité : en rupture de stock
-    </p>
+        <!-- Formulaire d'achat -->
+        <form class="achat" action="panier.html">
 
-    <form class="achat" action="panier.html">
-    
-      <label for="quantite">Quantité</label>
+          <label
+            for="quantite"
+            data-i18n="fiche-quantite">
+            Quantité
+          </label>
 
-      <input
-        id="quantite"
-        name="quantite"
-        type="number"
-        min="1"
-        max="10"
-        value="1"
-        disabled>
+          <input
+            id="quantite"
+            name="quantite"
+            type="number"
+            min="1"
+            max="10"
+            value="1"
+            disabled>
 
-      <button class="btn" type="submit" disabled>
-        En rupture de stock
-      </button>
+          <button
+            class="btn"
+            type="submit"
+            data-i18n="rupture"
+            disabled>
+            En rupture de stock
+          </button>
 
-<p class="message-achat" aria-live="polite"></p>
+          <p
+            class="message-achat"
+            aria-live="polite">
+          </p>
 
+        </form>
 
-    </form>
+      </div>
 
-  </div>
+      <!-- Description et caractéristiques -->
+      <div class="fiche-description">
 
-  <div class="fiche-description">
+        <p
+          class="description"
+          data-i18n="produit-desc-tensiometre-bras">
+          Ce tensiomètre de bras est conçu pour mesurer
+          la pression artérielle. Il permet de surveiller
+          sa tension grâce à un brassard adapté au bras.
+          Il est destiné aux professionnels de santé
+          ainsi qu'aux particuliers.
+        </p>
 
-    <p class="description">
-      Ce tensiomètre de bras est conçu pour mesurer
-      la pression artérielle. Il permet de surveiller
-      sa tension grâce à un brassard adapté au bras.
-      Il est destiné aux professionnels de santé
-      ainsi qu'aux particuliers.
-    </p>
+        <section
+          class="caracteristiques"
+          aria-labelledby="titre-carac">
 
-    <section class="caracteristiques"
-             aria-labelledby="titre-carac">
+          <h2
+            id="titre-carac"
+            data-i18n="fiche-caracteristiques">
+            Caractéristiques techniques
+          </h2>
 
-      <h2 id="titre-carac">Caractéristiques techniques</h2>
+          <dl>
 
-      <dl>
+            <dt data-i18n="carac-bras">
+              Tour de bras
+            </dt>
+            <dd data-i18n="carac-bras-valeur">
+              22 à 42 cm
+            </dd>
 
-        <dt>Tour de bras</dt>
-        <dd>22 à 42 cm</dd>
+            <dt data-i18n="carac-memoire">
+              Mémoire
+            </dt>
+            <dd data-i18n="carac-memoire-valeur">
+              60 mesures enregistrables
+            </dd>
 
-        <dt>Mémoire</dt>
-        <dd>60 mesures enregistrables</dd>
+            <dt data-i18n="carac-alimentation">
+              Alimentation
+            </dt>
+            <dd data-i18n="carac-alimentation-valeur">
+              4 piles AA
+            </dd>
 
-        <dt>Alimentation</dt>
-        <dd>4 piles AA</dd>
+            <dt data-i18n="carac-poids">
+              Poids
+            </dt>
+            <dd data-i18n="carac-poids-valeur">
+              300 g
+            </dd>
 
-        <dt>Poids</dt>
-        <dd>300 g</dd>
+          </dl>
 
-      </dl>
+        </section>
 
-    </section>
+        <!-- Tableau des brassards -->
+        <section
+          class="tailles-brassard"
+          aria-labelledby="titre-tailles">
 
+          <h2
+            id="titre-tailles"
+            data-i18n="fiche-tailles">
+            Choisir la taille du brassard
+          </h2>
 
-<section class="tailles-brassard"
-         aria-labelledby="titre-tailles">
+          <p data-i18n="fiche-tailles-texte">
+            Pour choisir un brassard adapté, mesurez votre
+            tour de bras à mi-distance entre l'épaule et
+            le coude, sans trop serrer le mètre ruban.
+          </p>
 
-  <h2 id="titre-tailles">
-    Choisir la taille du brassard
-  </h2>
+          <div
+  class="defile-tableau"
+  tabindex="0"
+  role="region"
+  aria-label="Tableau des tailles, défilement horizontal"
+  data-i18n-aria-label="fiche-tableau-defilement">
 
-  <p>
-    Pour choisir un brassard adapté, mesurez votre
-    tour de bras à mi-distance entre l'épaule et
-    le coude, sans trop serrer le mètre ruban.
-  </p>
+            <table class="formats">
 
-  <div class="defile-tableau"
-           tabindex="0"
-           role="region"
-           aria-labelledby="titre-tailles">
+              <caption data-i18n="fiche-tailles-legende">
+                Comparaison des tailles de brassard
+              </caption>
 
-    <table class="formats">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="table-taille">
+                    Taille
+                  </th>
+                  <th scope="col" data-i18n="table-tour-bras">
+                    Tour de bras
+                  </th>
+                  <th scope="col" data-i18n="table-pour-qui">
+                    Pour qui
+                  </th>
+                  <th scope="col" data-i18n="table-reference">
+                    Référence
+                  </th>
+                  <th scope="col" data-i18n="table-fourni">
+                    Fourni
+                  </th>
+                </tr>
+              </thead>
 
-      <caption>
-        Comparaison des tailles de brassard
-      </caption>
+              <tbody>
 
-      <thead>
-        <tr>
-          <th scope="col">Taille</th>
-          <th scope="col">Tour de bras</th>
-          <th scope="col">Pour qui</th>
-          <th scope="col">Référence</th>
-          <th scope="col">Fourni</th>
-        </tr>
-      </thead>
+                <!-- Petit brassard -->
+                <tr>
+                  <th scope="row" data-i18n="taille-petit">
+                    Petit
+                  </th>
+                  <td>17 à 22 cm</td>
+                  <td data-i18n="taille-petit-bras">
+                    Bras de petite circonférence
+                  </td>
+                  <td data-i18n="table-a-renseigner">
+                    À renseigner
+                  </td>
+                  <td data-i18n="non">Non</td>
+                </tr>
 
-      <tbody>
+                <!-- Brassard standard -->
+                <tr>
+                  <th scope="row" data-i18n="taille-standard">
+                    Standard
+                  </th>
+                  <td>22 à 42 cm</td>
+                  <td data-i18n="taille-standard-bras">
+                    Bras de circonférence standard
+                  </td>
+                  <td data-i18n="table-a-renseigner">
+                    À renseigner
+                  </td>
+                  <td data-i18n="oui">Oui</td>
+                </tr>
 
-        <tr>
-          <th scope="row">Petit</th>
-          <td>17 à 22 cm</td>
-          <td>Bras de petite circonférence</td>
-          <td>À renseigner</td>
-          <td>Non</td>
-        </tr>
+                <!-- Grand brassard -->
+                <tr>
+                  <th scope="row" data-i18n="taille-grand">
+                    Grand
+                  </th>
+                  <td>32 à 52 cm</td>
+                  <td data-i18n="taille-grand-bras">
+                    Bras de grande circonférence
+                  </td>
+                  <td data-i18n="table-a-renseigner">
+                    À renseigner
+                  </td>
+                  <td data-i18n="non">Non</td>
+                </tr>
 
-        <tr>
-          <th scope="row">Standard</th>
-          <td>22 à 42 cm</td>
-          <td>Bras de circonférence standard</td>
-          <td>À renseigner</td>
-          <td>Oui</td>
-        </tr>
+              </tbody>
 
-        <tr>
-          <th scope="row">Grand</th>
-          <td>32 à 52 cm</td>
-          <td>Bras de grande circonférence</td>
-          <td>À renseigner</td>
-          <td>Non</td>
-        </tr>
+            </table>
 
-      </tbody>
+          </div>
 
-    </table>
+        </section>
 
-  </div>
+      </div>
 
-</section>
+      <!-- Avis clients -->
+      <section
+        class="avis"
+        aria-labelledby="titre-avis">
 
-  </div>
+        <h2
+          id="titre-avis"
+          data-i18n="fiche-avis">
+          Avis clients
+        </h2>
 
+        <p
+          id="etat-avis"
+          aria-live="polite"
+          data-i18n="avis-chargement">
+          Chargement des avis…
+        </p>
 
-<!-- Avis clients chargés depuis un fichier JSON -->
-<section class="avis" aria-labelledby="titre-avis">
+        <ul
+          id="liste-avis"
+          class="liste-reset">
+          <!-- Avis générés par avis.js -->
+        </ul>
 
-  <h2 id="titre-avis">Avis clients</h2>
+      </section>
 
-  <p id="etat-avis" aria-live="polite">
-    Chargement des avis…
-  </p>
+    </article>
 
-  <ul id="liste-avis" class="liste-reset">
-    <!-- Les avis seront ajoutés automatiquement en JavaScript -->
-  </ul>
+    <!-- Produits similaires -->
+    <section
+      class="top-produits"
+      aria-labelledby="titre-similaires">
 
-</section>
-
-
-</article>
-
-
-    <section class="top-produits"
-             aria-labelledby="titre-similaires">
-
-      <h2 id="titre-similaires">Produits similaires</h2>
+      <h2
+        id="titre-similaires"
+        data-i18n="fiche-similaires">
+        Produits similaires
+      </h2>
 
       <ul class="liste-reset">
 
         <li>
           <article class="produit">
 
-            <img src="img/tensiometre_vu_de _cote.jpg"
-                 alt=""
-                 width="400"
-                 height="300"
-                 loading="lazy">
+            <img
+              src="img/tensiometre_vu_de _cote.jpg"
+              alt=""
+              width="400"
+              height="300"
+              loading="lazy">
 
             <h3>
-              <a href="produit.html">Tensiomètre manuel de bras</a>
+              <a
+                href="produit.html"
+                data-i18n="similaire-manuel">
+                Tensiomètre manuel de bras
+              </a>
             </h3>
 
             <p class="prix">
               <data value="29.90">29,90 €</data>
             </p>
 
-            <p class="stock">En stock</p>
+            <p class="stock" data-i18n="en-stock">
+              En stock
+            </p>
 
           </article>
         </li>
@@ -406,21 +578,28 @@
         <li>
           <article class="produit">
 
-            <img src="img/gants_examen_en_nitrile.jpg"
-                 alt=""
-                 width="400"
-                 height="300"
-                 loading="lazy">
+            <img
+              src="img/gants_examen_en_nitrile.jpg"
+              alt=""
+              width="400"
+              height="300"
+              loading="lazy">
 
             <h3>
-              <a href="produit.html">Gants médicaux</a>
+              <a
+                href="produit.html?id=gants"
+                data-i18n="similaire-gants">
+                Gants médicaux
+              </a>
             </h3>
 
             <p class="prix">
               <data value="9.90">9,90 €</data>
             </p>
 
-            <p class="stock">En stock</p>
+            <p class="stock" data-i18n="en-stock">
+              En stock
+            </p>
 
           </article>
         </li>
@@ -428,21 +607,28 @@
         <li>
           <article class="produit">
 
-            <img src="img/pansements.jpg"
-                 alt=""
-                 width="400"
-                 height="300"
-                 loading="lazy">
+            <img
+              src="img/pansements.jpg"
+              alt=""
+              width="400"
+              height="300"
+              loading="lazy">
 
             <h3>
-              <a href="produit.html">Pansements stériles</a>
+              <a
+                href="produit.html"
+                data-i18n="similaire-pansements">
+                Pansements stériles
+              </a>
             </h3>
 
             <p class="prix">
               <data value="5.90">5,90 €</data>
             </p>
 
-            <p class="stock">En stock</p>
+            <p class="stock" data-i18n="en-stock">
+              En stock
+            </p>
 
           </article>
         </li>
@@ -450,21 +636,27 @@
         <li>
           <article class="produit">
 
-            <img src="img/tensiometre_vu_de_ face.jpg"
-                 alt=""
-                 width="400"
-                 height="300"
-                 loading="lazy">
+            <img
+              src="img/tensiometre_vu_de_ face.jpg"
+              alt=""
+              width="400"
+              height="300"
+              loading="lazy">
 
             <h3>
-              <a href="produit.html">Tensiomètre de consultation</a>
+              <a
+                href="produit.html"
+                data-i18n="similaire-consultation">
+                Tensiomètre de consultation
+              </a>
             </h3>
 
             <p class="prix">
               <data value="39.90">39,90 €</data>
             </p>
 
-            <p class="stock stock-rupture">
+            <p class="stock stock-rupture"
+               data-i18n="rupture">
               En rupture de stock
             </p>
 
@@ -474,21 +666,28 @@
         <li>
           <article class="produit">
 
-            <img src="img/pansements.jpg"
-                 alt=""
-                 width="400"
-                 height="300"
-                 loading="lazy">
+            <img
+              src="img/pansements.jpg"
+              alt=""
+              width="400"
+              height="300"
+              loading="lazy">
 
             <h3>
-              <a href="produit.html">Pansements adhésifs</a>
+              <a
+                href="produit.html"
+                data-i18n="similaire-pansements-adhesifs">
+                Pansements adhésifs
+              </a>
             </h3>
 
             <p class="prix">
               <data value="4.50">4,50 €</data>
             </p>
 
-            <p class="stock">En stock</p>
+            <p class="stock" data-i18n="en-stock">
+              En stock
+            </p>
 
           </article>
         </li>
@@ -496,21 +695,28 @@
         <li>
           <article class="produit">
 
-            <img src="img/gants_examen_en_nitrile.jpg"
-                 alt=""
-                 width="400"
-                 height="300"
-                 loading="lazy">
+            <img
+              src="img/gants_examen_en_nitrile.jpg"
+              alt=""
+              width="400"
+              height="300"
+              loading="lazy">
 
             <h3>
-              <a href="produit.html">Gants d'examen en nitrile</a>
+              <a
+                href="produit.html?id=gants"
+                data-i18n="similaire-gants-nitrile">
+                Gants d'examen en nitrile
+              </a>
             </h3>
 
             <p class="prix">
               <data value="12.90">12,90 €</data>
             </p>
 
-            <p class="stock">En stock</p>
+            <p class="stock" data-i18n="en-stock">
+              En stock
+            </p>
 
           </article>
         </li>
@@ -521,54 +727,83 @@
 
   </main>
 
+  <!-- Pied de page -->
   <footer class="pied">
 
-  <nav aria-label="Informations légales">
-    <ul class="liste-reset">
-      <li>
-        <a href="cgu.html">CGU</a>
-      </li>
-      <li>
-        <a href="mentions-legales.html">Mentions légales</a>
-      </li>
-    </ul>
-  </nav>
+    <nav
+      aria-label="Informations légales"
+      data-i18n-aria-label="footer-legales">
 
-  <nav aria-label="Contact">
-    <ul class="liste-reset">
-      <li>
-        <a href="contact.html">Nous contacter</a>
-      </li>
-    </ul>
-  </nav>
+      <ul class="liste-reset">
+        <li>
+          <a href="cgu.html" data-i18n="nav-cgu">
+            CGU
+          </a>
+        </li>
 
-  <nav aria-label="Réseaux sociaux">
-    <ul class="liste-reset">
-      
-<li>
-  <a href="https://www.linkedin.com/"
-     target="_blank"
-     rel="noopener noreferrer">
-    LinkedIn
-    <span class="visually-hidden">(nouvel onglet)</span>
-  </a>
-</li>
+        <li>
+          <a href="mentions-legales.html"
+             data-i18n="nav-mentions">
+            Mentions légales
+          </a>
+        </li>
+      </ul>
+    </nav>
 
-<li>
-  <a href="https://www.instagram.com/"
-     target="_blank"
-     rel="noopener noreferrer">
-    Instagram
-    <span class="visually-hidden">(nouvel onglet)</span>
-  </a>
-</li>
+    <nav
+      aria-label="Contact"
+      data-i18n-aria-label="nav-contact">
 
-    </ul>
-  </nav>
+      <ul class="liste-reset">
+        <li>
+          <a href="contact.html"
+             data-i18n="footer-contacter">
+            Nous contacter
+          </a>
+        </li>
+      </ul>
+    </nav>
 
-  <p>© 2026 Althea Systems</p>
+    <nav
+      aria-label="Réseaux sociaux"
+      data-i18n-aria-label="footer-reseaux">
 
-</footer>
+      <ul class="liste-reset">
+
+        <li>
+          <a
+            href="https://www.linkedin.com/"
+            target="_blank"
+            rel="noopener noreferrer">
+            LinkedIn
+            <span
+              class="visually-hidden"
+              data-i18n="nouvel-onglet">
+              (nouvel onglet)
+            </span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="https://www.instagram.com/"
+            target="_blank"
+            rel="noopener noreferrer">
+            Instagram
+            <span
+              class="visually-hidden"
+              data-i18n="nouvel-onglet">
+              (nouvel onglet)
+            </span>
+          </a>
+        </li>
+
+      </ul>
+    </nav>
+
+    <p>© 2026 Althea Systems</p>
+
+  </footer>
 
 </body>
 </html>
