@@ -389,3 +389,58 @@ Le projet intègre plusieurs mesures de sécurité :
 - Protection contre les injections XSS
 
 
+19. Comment ouvrir le site
+Prérequis
+Le projet nécessite :
+
+- Un navigateur moderne compatible avec JavaScript ES6
+- Python 3 ou un serveur HTTP local équivalent
+- Depuis le Jour 3, le site doit être exécuté depuis un serveur local pour permettre le chargement des modules JavaScript et des avis avec fetch().
+
+L'ouverture directe des fichiers HTML avec file:// peut provoquer des restrictions du navigateur.
+
+20. Méthode recommandée : serveur Python
+- Télécharger ou cloner le dépôt GitHub.
+- Ouvrir un terminal dans le dossier Althea-front.
+- Exécuter la commande :
+- python -m http.server 8000
+- Ouvrir le navigateur à l'adresse : http://localhost:5173
+
+
+Le site est un prototype pédagogique.
+
+22. Certaines fonctionnalités restent à développer :
+
+- Authentification et création de comptes réels
+- Backend et base de données
+- Paiement et validation de commande
+- Gestion des stocks côté serveur
+- Pagination dynamique
+- Recherche par description et caractéristiques
+- Filtrage fonctionnel par catégorie
+- Changement effectif de langue
+- Défilement automatique du carrousel
+- Données techniques propres à chaque produit
+- Avis clients provenant d'une base de données
+- Synchronisation du panier entre différents appareils
+- Le panier actuel est enregistré dans le navigateur utilisé.
+
+Les produits, les illustrations et les avis sont des données de démonstration.
+
+Une version future pourrait intégrer une API, une base de données et un système de paiement.
+
+23. Gestion des versions avec Git
+Le projet utilise Git et GitHub pour gérer les différentes étapes du développement.
+
+Les modifications ont été organisées en branches, puis intégrées à main à l'aide de Pull Requests.
+
+Cette organisation permet de suivre les changements et de vérifier les fonctionnalités avant leur fusion.
+
+24. Versions du projet
+Version	Contenu
+
+- Jour 1. Structure HTML et premiers styles
+- Jour 2. Responsive, accessibilité, sécurité et audits
+- Jour 3. JavaScript, catalogue dynamique, recherche, avis et panier
+Tags Git
+
