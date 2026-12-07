@@ -1,13 +1,15 @@
 {
   "name": "althea-front",
   "version": "1.0.0",
+  "private": true,
   "description": "1. Présentation du projet ALTHEA SYSTEMS",
-  "main": "index.js",
   "directories": {
     "doc": "docs"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "repository": {
     "type": "git",
@@ -16,7 +18,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/Ruphin-dev/Athea_systems/issues"
   },

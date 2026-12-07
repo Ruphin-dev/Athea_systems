@@ -1,1 +1,8 @@
+# Configuration locale de VS Code
 .vscode/css/
+
+# Dépendances installées localement
+node_modules/
+
+# Site généré par Vite
+dist/
