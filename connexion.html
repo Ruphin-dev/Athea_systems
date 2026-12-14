@@ -1,210 +1,73 @@
+
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
-
 <head>
   <meta charset="UTF-8">
-
-  <meta
-    http-equiv="Content-Security-Policy"
-    content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-
-  <meta
-    name="referrer"
-    content="strict-origin-when-cross-origin">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0">
-
+  <!-- Sécurité -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Affichage responsive -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Informations de la page -->
   <title>Se connecter - Althea Systems</title>
-
-  <meta
-    name="description"
-    content="Connectez-vous à votre compte Althea Systems pour accéder à votre espace personnel.">
-
+  <meta name="description" content="Connectez-vous à votre compte Althea Systems pour accéder à votre espace personnel.">
   <meta name="theme-color" content="#ffffff">
-
+  <!-- Feuilles de style -->
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
+  <!-- Favicon -->
   <link rel="icon" href="img/logo _althea -systems (1).png">
-
+  <!-- JavaScript -->
   <script type="module" src="js/main.js"></script>
 </head>
 
 <body>
-
   <!-- Lien d'évitement -->
-  <a
-    class="evitement"
-    href="#contenu"
-    data-i18n="evitement">
-    Aller au contenu
-  </a>
-
+  <a class="evitement" href="#contenu" data-i18n="evitement">Aller au contenu</a>
   <!-- En-tête -->
   <header class="entete">
-
     <!-- Logo -->
     <a class="logo" href="index.html">
-      <img
-        src="img/logo _althea -systems (1).png"
-        alt="Althea Systems">
+      <img src="img/logo _althea -systems (1).png" alt="Althea Systems">
     </a>
-
     <!-- Panier -->
     <a class="panier" href="panier.html">
-
-      <span data-i18n="panier">
-        Panier
-      </span>
-
+      <span data-i18n="panier">Panier</span>
       <span class="visually-hidden"></span>
-
     </a>
 
     <!-- Bouton du menu -->
-    <button
-      class="menu-bouton"
-      type="button"
-      aria-expanded="true"
-      aria-controls="menu-principal"
-      data-i18n="menu">
-      Menu
-    </button>
-
+    <button class="menu-bouton" type="button" aria-expanded="true" aria-controls="menu-principal" data-i18n="menu">Menu</button>
     <!-- Recherche rapide -->
-    <form
-      class="recherche"
-      role="search"
-      action="recherche.html"
-      method="get">
+    <form class="recherche" role="search" action="recherche.html" method="get">
 
-      <label
-        for="q"
-        data-i18n="recherche-label">
-        Rechercher un produit
-      </label>
-
-      <input
-        id="q"
-        name="q"
-        type="search">
-
-      <button
-        type="submit"
-        data-i18n="recherche-bouton">
-        Rechercher
-      </button>
+      <label for="q" data-i18n="recherche-label">Rechercher un produit</label>
+      <input id="q" name="q" type="search">
+      <button type="submit" data-i18n="recherche-bouton">Rechercher</button>
 
     </form>
 
     <!-- Navigation principale -->
-    <nav
-      id="menu-principal"
-      class="menu"
-      aria-label="Menu principal"
-      data-i18n-aria-label="menu-principal">
+    <nav id="menu-principal" class="menu" aria-label="Menu principal" data-i18n-aria-label="menu-principal">
 
       <ul class="liste-reset">
-
-        <li>
-          <a
-            href="index.html"
-            data-i18n="nav-accueil">
-            Accueil
-          </a>
-        </li>
-
-        <li>
-          <a
-            href="categorie.html"
-            data-i18n="nav-diagnostic">
-            Diagnostic
-          </a>
-        </li>
-
-        <li>
-          <a
-            href="connexion.html"
-            aria-current="page"
-            data-i18n="nav-connexion">
-            Se connecter
-          </a>
-        </li>
-
-        <li>
-          <a
-            href="inscription.html"
-            data-i18n="nav-inscription">
-            S'inscrire
-          </a>
-        </li>
-
-        <li>
-          <a
-            href="cgu.html"
-            data-i18n="nav-cgu">
-            CGU
-          </a>
-        </li>
-
-        <li>
-          <a
-            href="mentions-legales.html"
-            data-i18n="nav-mentions">
-            Mentions légales
-          </a>
-        </li>
-
-        <li>
-          <a
-            href="contact.html"
-            data-i18n="nav-contact">
-            Contact
-          </a>
-        </li>
-
-        <li>
-          <a
-            href="a-propos.html"
-            data-i18n="nav-apropos">
-            À propos d'Althea Systems
-          </a>
-        </li>
-
+        <li><a href="index.html" data-i18n="nav-accueil">Accueil</a></li>
+        <li><a href="categorie.html" data-i18n="nav-diagnostic">Diagnostic</a></li>
+        <li><a href="connexion.html" aria-current="page" data-i18n="nav-connexion">Se connecter</a></li>
+        <li><a href="inscription.html" data-i18n="nav-inscription">S'inscrire</a></li>
+        <li><a href="cgu.html" data-i18n="nav-cgu">CGU</a></li>
+        <li><a href="mentions-legales.html" data-i18n="nav-mentions">Mentions légales</a></li>
+        <li><a href="contact.html" data-i18n="nav-contact">Contact</a></li>
+        <li><a href="a-propos.html" data-i18n="nav-apropos">À propos d'Althea Systems</a></li>
       </ul>
 
       <!-- Sélecteur de langue -->
       <p class="langues">
 
-        <span data-i18n="langue">
-          Langue :
-        </span>
-
-        <a
-          href="?lang=fr"
-          data-lang="fr"
-          lang="fr"
-          hreflang="fr">
-          Français
-        </a>
-
-        <a
-          href="?lang=en"
-          data-lang="en"
-          lang="en"
-          hreflang="en">
-          English
-        </a>
-
-        <a
-          href="?lang=ar"
-          data-lang="ar"
-          lang="ar"
-          hreflang="ar"
-          dir="rtl">
-          العربية
-        </a>
+        <span data-i18n="langue">Langue :</span>
+        <a href="?lang=fr" data-lang="fr" lang="fr" hreflang="fr">Français</a>
+        <a href="?lang=en" data-lang="en" lang="en" hreflang="en">English</a>
+        <a href="?lang=ar" data-lang="ar" lang="ar" hreflang="ar" dir="rtl">العربية</a>
 
       </p>
 
@@ -214,113 +77,48 @@
 
   <!-- Contenu principal -->
   <main id="contenu">
-
     <!-- Titre de la page -->
-    <h1 data-i18n="nav-connexion">
-      Se connecter
-    </h1>
-
+    <h1 data-i18n="nav-connexion">Se connecter</h1>
     <!-- Formulaire de connexion -->
-    <form
-      class="formulaire"
-      action="connexion.html"
-      method="post">
-
+    <form class="formulaire" action="connexion.html" method="post">
       <!-- Résumé des erreurs accessible au clavier -->
-      <div
-        class="resume-erreurs"
-        tabindex="-1"
-        hidden>
-      </div>
-
+      <div class="resume-erreurs" tabindex="-1" hidden></div>
       <!-- Adresse e-mail -->
       <div class="champ">
 
-        <label
-          for="connexion-email"
-          data-i18n="form-email">
-          Adresse e-mail (obligatoire)
-        </label>
-
-        <input
-          id="connexion-email"
-          name="email"
-          type="email"
-          autocomplete="email"
-          maxlength="254"
-          required
-          aria-describedby="erreur-connexion-email">
-
+        <label for="connexion-email" data-i18n="form-email">Adresse e-mail (obligatoire)</label>
+        <input id="connexion-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="erreur-connexion-email">
         <!-- Message d'erreur -->
-        <span
-          class="erreur"
-          id="erreur-connexion-email">
-        </span>
+        <span class="erreur" id="erreur-connexion-email"></span>
 
       </div>
 
       <!-- Mot de passe -->
       <div class="champ">
 
-        <label
-          for="connexion-mdp"
-          data-i18n="form-mdp">
-          Mot de passe (obligatoire)
-        </label>
-
-        <input
-          id="connexion-mdp"
-          name="motDePasse"
-          type="password"
-          autocomplete="current-password"
-          required
-          aria-describedby="erreur-connexion-mdp">
-
+        <label for="connexion-mdp" data-i18n="form-mdp">Mot de passe (obligatoire)</label>
+        <input id="connexion-mdp" name="motDePasse" type="password" autocomplete="current-password" required aria-describedby="erreur-connexion-mdp">
         <!-- Message d'erreur -->
-        <span
-          class="erreur"
-          id="erreur-connexion-mdp">
-        </span>
+        <span class="erreur" id="erreur-connexion-mdp"></span>
 
       </div>
 
       <!-- Récupération du mot de passe -->
-      <a
-        href="#aide-mot-de-passe"
-        data-i18n="mdp-oublie">
-        Mot de passe oublié ?
-      </a>
+      <a href="#aide-mot-de-passe" data-i18n="mdp-oublie">Mot de passe oublié ?</a>
 
       <!-- Information sur la récupération -->
-      <p
-        id="aide-mot-de-passe"
-        class="aide"
-        tabindex="-1"
-        data-i18n="connexion-aide-mdp">
+      <p id="aide-mot-de-passe" class="aide" tabindex="-1" data-i18n="connexion-aide-mdp">
         La réinitialisation du mot de passe sera disponible
         lorsque le service de connexion sera mis en place.
       </p>
 
       <!-- Bouton de connexion -->
-      <button
-        type="submit"
-        data-i18n="connexion-bouton">
-        Se connecter
-      </button>
+      <button type="submit" data-i18n="connexion-bouton">Se connecter</button>
 
       <!-- Lien vers l'inscription -->
       <p>
-
-        <span data-i18n="connexion-pas-compte">
-          Vous n'avez pas encore de compte ?
-        </span>
-
-        <a
-          href="inscription.html"
-          data-i18n="inscription-titre">
-          Créer un compte
-        </a>
-
+        <span data-i18n="connexion-pas-compte">Vous n'avez pas encore de compte ?</span>
+        <a href="inscription.html" data-i18n="inscription-titre">Créer un compte</a>
       </p>
 
     </form>
@@ -331,96 +129,44 @@
   <footer class="pied">
 
     <!-- Informations légales -->
-    <nav
-      aria-label="Informations légales"
-      data-i18n-aria-label="footer-legales">
+    <nav aria-label="Informations légales" data-i18n-aria-label="footer-legales">
 
       <ul class="liste-reset">
 
-        <li>
-          <a
-            href="cgu.html"
-            data-i18n="nav-cgu">
-            CGU
-          </a>
-        </li>
-
-        <li>
-          <a
-            href="mentions-legales.html"
-            data-i18n="nav-mentions">
-            Mentions légales
-          </a>
-        </li>
+        <li><a href="cgu.html" data-i18n="nav-cgu">CGU</a></li>
+        <li><a href="mentions-legales.html" data-i18n="nav-mentions">Mentions légales</a></li>
 
       </ul>
 
     </nav>
 
     <!-- Contact -->
-    <nav
-      aria-label="Contact"
-      data-i18n-aria-label="nav-contact">
+    <nav aria-label="Contact" data-i18n-aria-label="nav-contact">
 
       <ul class="liste-reset">
-
-        <li>
-          <a
-            href="contact.html"
-            data-i18n="footer-contacter">
-            Nous contacter
-          </a>
-        </li>
-
+        <li><a href="contact.html" data-i18n="footer-contacter">Nous contacter</a></li>
       </ul>
 
     </nav>
 
     <!-- Réseaux sociaux -->
-    <nav
-      aria-label="Réseaux sociaux"
-      data-i18n-aria-label="footer-reseaux">
+    <nav aria-label="Réseaux sociaux" data-i18n-aria-label="footer-reseaux">
 
       <ul class="liste-reset">
 
         <li>
-          <a
-            href="https://www.linkedin.com/"
-            target="_blank"
-            rel="noopener noreferrer">
-
-            LinkedIn
-
-            <span
-              class="visually-hidden"
-              data-i18n="nouvel-onglet">
-              (nouvel onglet)
-            </span>
-
-          </a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="visually-hidden" data-i18n="nouvel-onglet">(nouvel onglet)</span></a>
         </li>
 
         <li>
-          <a
-            href="https://www.instagram.com/"
-            target="_blank"
-            rel="noopener noreferrer">
-
-            Instagram
-
-            <span
-              class="visually-hidden"
-              data-i18n="nouvel-onglet">
-              (nouvel onglet)
-            </span>
-
-          </a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram <span class="visually-hidden" data-i18n="nouvel-onglet">(nouvel onglet)</span></a>
         </li>
 
       </ul>
 
     </nav>
 
+    <!-- Copyright -->
     <p>© 2026 Althea Systems</p>
 
   </footer>

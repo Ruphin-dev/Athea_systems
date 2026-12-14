@@ -1,10 +1,9 @@
-
 import { trouverProduit } from "./produits.js";
 
-/* Clé utilisée pour sauvegarder et synchroniser le panier */
+//  Clé utilisée pour sauvegarder et synchroniser le panier 
 export const CLE = "althea-panier";
 
-/* Récupère le panier sauvegardé dans localStorage */
+//  Récupère le panier sauvegardé dans localStorage 
 const charger = () => {
 
   try {
@@ -25,7 +24,7 @@ const charger = () => {
       return [];
     }
 
-    /* Vérifie les produits et leurs quantités */
+    //  Vérifie les produits et leurs quantités 
     const identifiants = new Set();
 
     const lignesValides = lignes.filter((ligne) => {
@@ -80,10 +79,11 @@ const charger = () => {
   }
 };
 
-/* Initialise le panier avec les données sauvegardées */
-export const panier = charger();
+// Le panier démarre vide : il sera rempli par initialiserPanier(), une fois les produits chargés depuis le JSON 
+export const panier = [];
 
-/* Recharge le panier depuis localStorage sans remplacer le tableau */
+
+// Recharge le panier depuis localStorage sans remplacer le tableau
 export const recharger = () => {
 
   // Relit les données sauvegardées dans le navigateur
@@ -93,7 +93,12 @@ export const recharger = () => {
   panier.splice(0, panier.length, ...nouveauPanier);
 };
 
-/* Sauvegarde le panier après chaque modification */
+// À appeler une fois les produits chargés
+export const initialiserPanier = () => {
+  recharger();
+};
+
+// Sauvegarde le panier après chaque modification 
 const sauvegarder = () => {
 
   try {
@@ -110,7 +115,7 @@ const sauvegarder = () => {
   }
 };
 
-/* Vérifie si le navigateur possède déjà une sauvegarde */
+//  Vérifie si le navigateur possède déjà une sauvegarde
 export const sauvegardeExiste = () => {
 
   try {
@@ -120,7 +125,7 @@ export const sauvegardeExiste = () => {
   }
 };
 
-/* Ajoute un exemplaire d'un produit au panier */
+// Ajoute un exemplaire d'un produit au panier
 export const ajouter = (id) => {
 
   const produit = trouverProduit(id);
@@ -155,7 +160,7 @@ export const ajouter = (id) => {
   sauvegarder();
 };
 
-/* Modifie la quantité d'un produit */
+// Modifie la quantité d'un produit 
 export const changerQuantite = (id, quantite) => {
 
   // Une quantité nulle supprime l'article
@@ -184,7 +189,7 @@ export const changerQuantite = (id, quantite) => {
   }
 };
 
-/* Supprime un produit du panier */
+// Supprime un produit du panier 
 export const supprimer = (id) => {
 
   const index = panier.findIndex(
@@ -200,7 +205,8 @@ export const supprimer = (id) => {
   }
 };
 
-/* Compte le nombre total d'articles */
+
+// Compte le nombre total d'articles
 export const compterArticles = () => {
 
   return panier.reduce(
@@ -209,7 +215,7 @@ export const compterArticles = () => {
   );
 };
 
-/* Calcule le montant total du panier */
+//  Calcule le montant total du panier 
 export const calculerTotal = () => {
 
   return panier.reduce((total, article) => {

@@ -3,7 +3,7 @@ import { formaterPrix } from "./outils.js";
 
 /* Crée une carte HTML à partir des données d'un produit */
 export const creerCarte = (produit) => {
-  const { id, nom, prix, stock } = produit;
+  const { id, nom, prix, stock, img } = produit;
 
   const li = document.createElement("li");
 
@@ -13,7 +13,12 @@ export const creerCarte = (produit) => {
 
   // Image du produit
   const image = document.createElement("img");
-  image.src = "img/stethoscope.jpg";
+  if ( img?.length > 0 ) {
+    image.src = img;
+  } else {
+    image.src = "img/stethoscope.jpg";
+  }
+
   image.alt = "";
   image.width = 400;
   image.height = 300;

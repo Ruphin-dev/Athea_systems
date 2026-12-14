@@ -4,7 +4,7 @@ import { ajouter } from "./panier.js";
 import { mettreAJourIcone } from "./icone-panier.js";
 import { t, tn } from "./langue.js";
 
-/* Normalise un texte : sans accent, en minuscules */
+// Normalise un texte : sans accent, en minuscules 
 export const normaliser = (texte) =>
   String(texte)
     .normalize("NFD")
@@ -12,7 +12,7 @@ export const normaliser = (texte) =>
     .toLowerCase()
     .trim();
 
-/* Vérifie qu'une valeur est un nombre positif et fini */
+//  Vérifie qu'une valeur est un nombre positif et fini 
 export const lireNombre = (texte, parDefaut) => {
   if (texte === null || texte.trim() === "") return parDefaut;
   const nombre = Number(texte);
@@ -20,7 +20,7 @@ export const lireNombre = (texte, parDefaut) => {
   return nombre;
 };
 
-/* Ancien filtre du jour 3 (gardé pour les tests existants) */
+// Ancien filtre du jour 3 (gardé pour les tests existants) 
 export const filtrerProduits = (
   liste,
   { mot = "", prixMin = 0, prixMax = Infinity, dispo = false } = {}
@@ -33,11 +33,11 @@ export const filtrerProduits = (
   );
 };
 
-/* ---------- Listes blanches ---------- */
+// Listes blanches 
 const CATEGORIES = ["diagnostic", "soins", "mobilier", "consommables"];
 const TRIS = ["pertinence", "prix", "nouveaute", "disponibilite"];
 
-/* Lit les critères dans l'adresse (valeurs vérifiées) */
+// Lit les critères dans l'adresse (valeurs vérifiées) 
 export const lireCriteres = (params) => ({
   titre: (params.get("titre") ?? params.get("q") ?? params.get("nom") ?? "").trim(),
   description: (params.get("description") ?? "").trim(),
@@ -50,9 +50,8 @@ export const lireCriteres = (params) => ({
   ordre: params.get("ordre") === "desc" ? "desc" : "asc"
 });
 
-/* ---------- Ordre de correspondance ---------- */
-
-/* Distance de Levenshtein : lettres à changer, ajouter ou enlever */
+//  Ordre de correspondance 
+//  Distance de Levenshtein : lettres à changer, ajouter ou enlever
 export function distance(a, b) {
   let avant = [...Array(b.length + 1).keys()];
   for (let i = 1; i <= a.length; i++) {
@@ -66,13 +65,13 @@ export function distance(a, b) {
   return avant[b.length];
 }
 
-/* Rang : 1 exact, 2 un caractère de différence, 3 commence par,
-   4 contient, 0 pas de correspondance. Recherche vide = 4. */
+//  Rang : 1 exact, 2 un caractère de différence, 3 commence par, 4 contient, 0 pas de correspondance. Recherche vide = 4. 
 export function correspondance(texte, recherche) {
   const r = normaliser(recherche);
   if (r === "") return 4;
 
-  const tn_ = normaliser(texte);
+  // Les _ comptent comme des espaces (ex. gants_examen_en_nitrile)
+  const tn_ = normaliser(texte).replace(/_/g, " ");
   const mots = tn_.split(/[^a-z0-9]+/).filter(Boolean);
   let meilleur = 0;
 
@@ -87,14 +86,14 @@ export function correspondance(texte, recherche) {
   return meilleur;
 }
 
-/* ---------- Tris ---------- */
+// Tris 
 const COMPARER = {
   prix: (a, b) => a.prix - b.prix,
   nouveaute: (a, b) => (a.dateAjout ?? "").localeCompare(b.dateAjout ?? ""),
   disponibilite: (a, b) => (b.stock > 0) - (a.stock > 0)
 };
 
-/* Filtre, classe et trie les produits */
+// Filtre, classe et trie les produits
 export function chercher(liste, c) {
   const facettesTexte = [
     c.titre && ((p) => correspondance(p.nom, c.titre)),
@@ -128,7 +127,7 @@ export function chercher(liste, c) {
   return resultats.map((x) => x.p);
 }
 
-/* ---------- Page Recherche ---------- */
+// Page Recherche 
 export const initialiserRecherche = () => {
   const liste = document.querySelector("#resultats-produits");
   const titre = document.querySelector("#titre-resultats");
@@ -137,14 +136,14 @@ export const initialiserRecherche = () => {
 
   const c = lireCriteres(new URLSearchParams(window.location.search));
 
-  /* Recherche, avec mesure de la durée */
+  // Recherche, avec mesure de la durée 
   const debut = performance.now();
   const resultats = chercher(produits, c);
   afficherCatalogue(liste, resultats);
   const duree = performance.now() - debut;
   if (duree > 100) console.warn(`Recherche trop lente : ${duree.toFixed(0)} ms`);
 
-  /* Titre et nombre de résultats (textContent seulement) */
+  // Titre et nombre de résultats (textContent seulement) 
   const nombre = resultats.length;
   const nombreTexte = tn("produits", nombre);
   titre.textContent = c.titre
@@ -153,7 +152,7 @@ export const initialiserRecherche = () => {
 
   aucunResultat.hidden = nombre > 0;
 
-  /* Remet chaque choix dans les formulaires */
+  //  Remet chaque choix dans les formulaires 
   const mettre = (selecteur, valeur) => {
     const el = document.querySelector(selecteur);
     if (el) el.value = valeur;
@@ -177,11 +176,11 @@ export const initialiserRecherche = () => {
     caseCat.checked = c.categories.includes(caseCat.value);
   });
 
-  /* Masque la pagination statique */
+  // Masque la pagination statique 
   const pagination = document.querySelector(".pagination");
   if (pagination) pagination.hidden = true;
 
-  /* Ajout au panier depuis les résultats */
+  // Ajout au panier depuis les résultats 
   liste.addEventListener("click", (event) => {
     const bouton = event.target.closest("button[data-id]");
     if (!bouton || bouton.disabled) return;

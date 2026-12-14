@@ -1,208 +1,66 @@
-
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
-
 <head>
   <meta charset="UTF-8">
-
-  <meta
-    http-equiv="Content-Security-Policy"
-    content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-
-  <meta
-    name="referrer"
-    content="strict-origin-when-cross-origin">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0">
-
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Recherche - Althea Systems</title>
-
-  <meta
-    name="description"
-    content="Recherchez des équipements médicaux Althea Systems par nom, prix et disponibilité.">
-
+  <meta name="description" content="Recherchez des équipements médicaux Althea Systems par nom, prix et disponibilité.">
   <meta name="theme-color" content="#ffffff">
-
+  <!-- Feuilles de style -->
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
+  <!-- Icône du site -->
   <link rel="icon" href="img/logo _althea -systems (1).png">
-
+  <!-- JavaScript -->
   <script type="module" src="js/main.js"></script>
 </head>
-
 <body>
-
   <!-- Lien d'évitement -->
-  <a
-    class="evitement"
-    href="#contenu"
-    data-i18n="evitement">
-    Aller au contenu
-  </a>
-
+  <a class="evitement" href="#contenu" data-i18n="evitement">Aller au contenu</a>
   <!-- En-tête -->
   <header class="entete">
-
+    <!-- Logo -->
     <a class="logo" href="index.html">
-      <img
-        src="img/logo _althea -systems (1).png"
-        alt="Althea Systems">
+      <img src="img/logo _althea -systems (1).png" alt="Althea Systems">
     </a>
-
     <!-- Panier -->
     <a class="panier" href="panier.html">
-      <span data-i18n="panier">
-        Panier
-      </span>
-
+      <span data-i18n="panier">Panier</span>
       <span class="visually-hidden"></span>
     </a>
-
     <!-- Bouton du menu -->
-    <button
-      class="menu-bouton"
-      type="button"
-      aria-expanded="true"
-      aria-controls="menu-principal"
-      data-i18n="menu">
-      Menu
-    </button>
-
+    <button class="menu-bouton" type="button" aria-expanded="true" aria-controls="menu-principal" data-i18n="menu">Menu</button>
     <!-- Recherche rapide -->
-    <form
-      class="recherche"
-      role="search"
-      action="recherche.html"
-      method="get">
+    <form class="recherche" role="search" action="recherche.html" method="get">
 
-      <label
-        for="q"
-        data-i18n="recherche-label">
-        Rechercher un produit
-      </label>
-
-      <input
-        id="q"
-        name="q"
-        type="search">
-
-      <button
-        type="submit"
-        data-i18n="recherche-bouton">
-        Rechercher
-      </button>
+      <label for="q" data-i18n="recherche-label">Rechercher un produit</label>
+      <input id="q" name="q" type="search">
+      <button type="submit" data-i18n="recherche-bouton">Rechercher</button>
 
     </form>
 
     <!-- Navigation principale -->
-    <nav
-      id="menu-principal"
-      class="menu"
-      aria-label="Menu principal"
-      data-i18n-aria-label="menu-principal">
+    <nav id="menu-principal" class="menu" aria-label="Menu principal" data-i18n-aria-label="menu-principal">
 
       <ul class="liste-reset">
-
-        <li>
-          <a
-            href="index.html"
-            data-i18n="nav-accueil">
-            Accueil
-          </a>
-        </li>
-
-        <li>
-          <a
-            href="categorie.html"
-            data-i18n="nav-diagnostic">
-            Diagnostic
-          </a>
-        </li>
-
-        <li>
-          <a
-            href="connexion.html"
-            data-i18n="nav-connexion">
-            Se connecter
-          </a>
-        </li>
-
-        <li>
-          <a
-            href="inscription.html"
-            data-i18n="nav-inscription">
-            S'inscrire
-          </a>
-        </li>
-
-        <li>
-          <a
-            href="cgu.html"
-            data-i18n="nav-cgu">
-            CGU
-          </a>
-        </li>
-
-        <li>
-          <a
-            href="mentions-legales.html"
-            data-i18n="nav-mentions">
-            Mentions légales
-          </a>
-        </li>
-
-        <li>
-          <a
-            href="contact.html"
-            data-i18n="nav-contact">
-            Contact
-          </a>
-        </li>
-
-        <li>
-          <a
-            href="a-propos.html"
-            data-i18n="nav-apropos">
-            À propos d'Althea Systems
-          </a>
-        </li>
-
+        <li><a href="index.html" data-i18n="nav-accueil">Accueil</a></li>
+        <li><a href="categorie.html" data-i18n="nav-diagnostic">Diagnostic</a></li>
+        <li><a href="connexion.html" data-i18n="nav-connexion">Se connecter</a></li>
+        <li><a href="inscription.html" data-i18n="nav-inscription">S'inscrire</a></li>
+        <li><a href="cgu.html" data-i18n="nav-cgu">CGU</a></li>
+        <li><a href="mentions-legales.html" data-i18n="nav-mentions">Mentions légales</a></li>
+        <li><a href="contact.html" data-i18n="nav-contact">Contact</a></li>
+        <li><a href="a-propos.html" data-i18n="nav-apropos">À propos d'Althea Systems</a></li>
       </ul>
 
       <!-- Choix de la langue -->
       <p class="langues">
-
-        <span data-i18n="langue">
-          Langue :
-        </span>
-
-        <a
-          href="?lang=fr"
-          data-lang="fr"
-          lang="fr"
-          hreflang="fr">
-          Français
-        </a>
-
-        <a
-          href="?lang=en"
-          data-lang="en"
-          lang="en"
-          hreflang="en">
-          English
-        </a>
-
-        <a
-          href="?lang=ar"
-          data-lang="ar"
-          lang="ar"
-          hreflang="ar"
-          dir="rtl">
-          العربية
-        </a>
-
+        <span data-i18n="langue">Langue :</span>
+        <a href="?lang=fr" data-lang="fr" lang="fr" hreflang="fr">Français</a>
+        <a href="?lang=en" data-lang="en" lang="en" hreflang="en">English</a>
+        <a href="?lang=ar" data-lang="ar" lang="ar" hreflang="ar" dir="rtl">العربية</a>
       </p>
 
     </nav>
@@ -212,112 +70,58 @@
   <!-- Contenu principal -->
   <main id="contenu">
 
-    <h1 data-i18n="recherche-page-titre">
-      Rechercher un produit
-    </h1>
+    <!-- Titre de la page -->
+    <section class="bandeau">
 
+      <h1 data-i18n="recherche-page-titre">Rechercher un produit</h1>
+
+    </section>
+
+    <!-- Recherche avancée -->
     <div class="recherche-avancee">
 
-      <!-- Formulaire de recherche avancée -->
-      <form
-        class="facettes"
-        action="recherche.html"
-        method="get"
-        role="search"
-        aria-label="Recherche avancée"
-        data-i18n-aria-label="recherche-avancee-label">
+      <!-- Formulaire de recherche et filtres -->
+      <form class="facettes" action="recherche.html" method="get" role="search" aria-label="Recherche avancée" data-i18n-aria-label="recherche-avancee-label">
 
-        <h2 data-i18n="recherche-filtres">
-          Filtres de recherche
-        </h2>
+        <h2 data-i18n="recherche-filtres">Filtres de recherche</h2>
 
         <!-- Recherche par nom -->
         <div class="champ">
 
-          <label
-            for="f-nom"
-            data-i18n="recherche-titre">
-            Titre du produit
-          </label>
-
-          <input
-            id="f-nom"
-            name="titre"
-            type="search">
+          <label for="f-nom" data-i18n="recherche-titre">Titre du produit</label>
+          <input id="f-nom" name="titre" type="search">
 
         </div>
 
         <!-- Recherche par description -->
         <div class="champ">
 
-          <label
-            for="f-description"
-            data-i18n="recherche-description">
-            Description
-          </label>
-
-          <input
-            id="f-description"
-            name="description"
-            type="search">
+          <label for="f-description" data-i18n="recherche-description">Description</label>
+          <input id="f-description" name="description" type="search">
 
         </div>
 
         <!-- Recherche par caractéristique -->
         <div class="champ">
 
-          <label
-            for="f-caracteristique"
-            data-i18n="recherche-caracteristique">
-            Caractéristique
-          </label>
-
-          <input
-            id="f-caracteristique"
-            name="caracteristique"
-            type="search">
+          <label for="f-caracteristique" data-i18n="recherche-caracteristique">Caractéristique</label>
+          <input id="f-caracteristique" name="caracteristique" type="search">
 
         </div>
 
         <!-- Filtre de prix -->
         <fieldset>
 
-          <legend data-i18n="recherche-prix">
-            Prix en euros
-          </legend>
+          <legend data-i18n="recherche-prix">Prix en euros</legend>
 
           <div class="champ">
-
-            <label
-              for="f-prix-min"
-              data-i18n="recherche-prix-min">
-              Prix minimum
-            </label>
-
-            <input
-              id="f-prix-min"
-              name="prixMin"
-              type="number"
-              min="0"
-              step="0.01">
-
+            <label for="f-prix-min" data-i18n="recherche-prix-min">Prix minimum</label>
+            <input id="f-prix-min" name="prixMin" type="number" min="0" step="0.01">
           </div>
 
           <div class="champ">
-
-            <label
-              for="f-prix-max"
-              data-i18n="recherche-prix-max">
-              Prix maximum
-            </label>
-
-            <input
-              id="f-prix-max"
-              name="prixMax"
-              type="number"
-              min="0"
-              step="0.01">
-
+            <label for="f-prix-max" data-i18n="recherche-prix-max">Prix maximum</label>
+            <input id="f-prix-max" name="prixMax" type="number" min="0" step="0.01">
           </div>
 
         </fieldset>
@@ -325,72 +129,26 @@
         <!-- Filtre par catégorie -->
         <fieldset>
 
-          <legend data-i18n="recherche-categories">
-            Catégories
-          </legend>
+          <legend data-i18n="recherche-categories">Catégories</legend>
 
           <div class="choix">
-
-            <input
-              id="f-diagnostic"
-              type="checkbox"
-              name="categorie[]"
-              value="diagnostic">
-
-            <label
-              for="f-diagnostic"
-              data-i18n="nav-diagnostic">
-              Diagnostic
-            </label>
-
+            <input id="f-diagnostic" type="checkbox" name="categorie[]" value="diagnostic">
+            <label for="f-diagnostic" data-i18n="nav-diagnostic">Diagnostic</label>
           </div>
 
           <div class="choix">
-
-            <input
-              id="f-soins"
-              type="checkbox"
-              name="categorie[]"
-              value="soins">
-
-            <label
-              for="f-soins"
-              data-i18n="categorie-soins">
-              Soins
-            </label>
-
+            <input id="f-soins" type="checkbox" name="categorie[]" value="soins">
+            <label for="f-soins" data-i18n="categorie-soins">Soins</label>
           </div>
 
           <div class="choix">
-
-            <input
-              id="f-mobilier"
-              type="checkbox"
-              name="categorie[]"
-              value="mobilier">
-
-            <label
-              for="f-mobilier"
-              data-i18n="categorie-mobilier">
-              Mobilier
-            </label>
-
+            <input id="f-mobilier" type="checkbox" name="categorie[]" value="mobilier">
+            <label for="f-mobilier" data-i18n="categorie-mobilier">Mobilier</label>
           </div>
 
           <div class="choix">
-
-            <input
-              id="f-consommables"
-              type="checkbox"
-              name="categorie[]"
-              value="consommables">
-
-            <label
-              for="f-consommables"
-              data-i18n="categorie-consommables">
-              Consommables
-            </label>
-
+            <input id="f-consommables" type="checkbox" name="categorie[]" value="consommables">
+            <label for="f-consommables" data-i18n="categorie-consommables">Consommables</label>
           </div>
 
         </fieldset>
@@ -398,57 +156,21 @@
         <!-- Filtre de disponibilité -->
         <div class="choix">
 
-          <input
-            id="f-disponible"
-            type="checkbox"
-            name="disponible"
-            value="1">
-
-          <label
-            for="f-disponible"
-            data-i18n="dispo-seulement">
-            Disponibles seulement
-          </label>
+          <input id="f-disponible" type="checkbox" name="disponible" value="1">
+          <label for="f-disponible" data-i18n="dispo-seulement">Disponibles seulement</label>
 
         </div>
 
         <!-- Choix du tri -->
         <div class="champ">
 
-          <label
-            for="f-tri"
-            data-i18n="trier-par">
-            Trier par
-          </label>
+          <label for="f-tri" data-i18n="trier-par">Trier par</label>
 
-          <select
-            id="f-tri"
-            name="tri">
-
-            <option
-              value="pertinence"
-              data-i18n="recherche-pertinence">
-              Pertinence
-            </option>
-
-            <option
-              value="prix"
-              data-i18n="tri-prix">
-              Prix
-            </option>
-
-            <option
-              value="nouveaute"
-              data-i18n="recherche-nouveaute">
-              Nouveauté
-            </option>
-
-            <option
-              value="disponibilite"
-              data-i18n="recherche-disponibilite">
-              Disponibilité
-            </option>
-
+          <select id="f-tri" name="tri">
+            <option value="pertinence" data-i18n="recherche-pertinence">Pertinence</option>
+            <option value="prix" data-i18n="tri-prix">Prix</option>
+            <option value="nouveaute" data-i18n="recherche-nouveaute">Nouveauté</option>
+            <option value="disponibilite" data-i18n="recherche-disponibilite">Disponibilité</option>
           </select>
 
         </div>
@@ -456,114 +178,50 @@
         <!-- Sens du tri -->
         <div class="champ">
 
-          <label
-            for="f-ordre"
-            data-i18n="recherche-ordre">
-            Ordre
-          </label>
+          <label for="f-ordre" data-i18n="recherche-ordre">Ordre</label>
 
-          <select
-            id="f-ordre"
-            name="ordre">
-
-            <option
-              value="asc"
-              data-i18n="ordre-asc">
-              Croissant
-            </option>
-
-            <option
-              value="desc"
-              data-i18n="ordre-desc">
-              Décroissant
-            </option>
-
+          <select id="f-ordre" name="ordre">
+            <option value="asc" data-i18n="ordre-asc">Croissant</option>
+            <option value="desc" data-i18n="ordre-desc">Décroissant</option>
           </select>
 
         </div>
 
         <!-- Bouton de recherche -->
-        <button
-          type="submit"
-          data-i18n="recherche-bouton">
-          Rechercher
-        </button>
+        <button type="submit" data-i18n="recherche-bouton">Rechercher</button>
 
       </form>
 
-      <!-- Résultats générés par JavaScript -->
-      <section
-        class="resultats"
-        aria-labelledby="titre-resultats">
+      <!-- Résultats de recherche -->
+      <section class="resultats" aria-labelledby="titre-resultats">
 
-        <h2
-          id="titre-resultats"
-          data-i18n="recherche-resultats">
-          Résultats de recherche
-        </h2>
+        <h2 id="titre-resultats" data-i18n="recherche-resultats">Résultats de recherche</h2>
 
         <!-- Message si aucun résultat -->
-        <p
-          id="aucun-resultat"
-          data-i18n="recherche-aucun"
-          hidden>
+        <p id="aucun-resultat" data-i18n="recherche-aucun" hidden>
           Aucun produit ne correspond à votre recherche.
         </p>
 
-        <!-- Produits créés par JavaScript -->
-        <ul
-          id="resultats-produits"
-          class="produits liste-reset">
+        <!-- Liste des produits créée par JavaScript -->
+        <ul id="resultats-produits" class="produits liste-reset">
+          <!-- Les produits seront affichés par JavaScript -->
         </ul>
 
-        <!-- Pagination masquée pendant la recherche avancée -->
-        <nav
-          class="pagination"
-          aria-label="Pagination des résultats"
-          data-i18n-aria-label="pagination-resultats"
-          hidden>
+        <!-- Pagination -->
+        <nav class="pagination" aria-label="Pagination des résultats" data-i18n-aria-label="pagination-resultats" hidden>
 
           <ul class="liste-reset">
 
             <li>
-              <a
-                href="recherche.html?page=1"
-                aria-current="page">
-
-                <span
-                  class="visually-hidden"
-                  data-i18n="pagination-page">
-                  Page
-                </span>
-
-                1
-              </a>
+              <a href="recherche.html?page=1" aria-current="page"><span class="visually-hidden" data-i18n="pagination-page">Page</span> 1</a>
             </li>
 
             <li>
-              <a href="recherche.html?page=2">
-
-                <span
-                  class="visually-hidden"
-                  data-i18n="pagination-page">
-                  Page
-                </span>
-
-                2
-              </a>
+              <a href="recherche.html?page=2"><span class="visually-hidden" data-i18n="pagination-page">Page</span> 2</a>
             </li>
 
             <li>
-              <a href="recherche.html?page=3">
-
-                <span
-                  class="visually-hidden"
-                  data-i18n="pagination-page">
-                  Page
-                </span>
-
-                3
-              </a>
+              <a href="recherche.html?page=3"><span class="visually-hidden" data-i18n="pagination-page">Page</span> 3</a>
             </li>
 
           </ul>
@@ -580,96 +238,42 @@
   <footer class="pied">
 
     <!-- Informations légales -->
-    <nav
-      aria-label="Informations légales"
-      data-i18n-aria-label="footer-legales">
+    <nav aria-label="Informations légales" data-i18n-aria-label="footer-legales">
 
       <ul class="liste-reset">
-
-        <li>
-          <a
-            href="cgu.html"
-            data-i18n="nav-cgu">
-            CGU
-          </a>
-        </li>
-
-        <li>
-          <a
-            href="mentions-legales.html"
-            data-i18n="nav-mentions">
-            Mentions légales
-          </a>
-        </li>
-
+        <li><a href="cgu.html" data-i18n="nav-cgu">CGU</a></li>
+        <li><a href="mentions-legales.html" data-i18n="nav-mentions">Mentions légales</a></li>
       </ul>
 
     </nav>
 
     <!-- Contact -->
-    <nav
-      aria-label="Contact"
-      data-i18n-aria-label="nav-contact">
+    <nav aria-label="Contact" data-i18n-aria-label="nav-contact">
 
       <ul class="liste-reset">
-
-        <li>
-          <a
-            href="contact.html"
-            data-i18n="footer-contacter">
-            Nous contacter
-          </a>
-        </li>
-
+        <li><a href="contact.html" data-i18n="footer-contacter">Nous contacter</a></li>
       </ul>
 
     </nav>
 
     <!-- Réseaux sociaux -->
-    <nav
-      aria-label="Réseaux sociaux"
-      data-i18n-aria-label="footer-reseaux">
+    <nav aria-label="Réseaux sociaux" data-i18n-aria-label="footer-reseaux">
 
       <ul class="liste-reset">
 
         <li>
-          <a
-            href="https://www.linkedin.com/"
-            target="_blank"
-            rel="noopener noreferrer">
-
-            LinkedIn
-
-            <span
-              class="visually-hidden"
-              data-i18n="nouvel-onglet">
-              (nouvel onglet)
-            </span>
-
-          </a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="visually-hidden" data-i18n="nouvel-onglet">(nouvel onglet)</span></a>
         </li>
 
         <li>
-          <a
-            href="https://www.instagram.com/"
-            target="_blank"
-            rel="noopener noreferrer">
-
-            Instagram
-
-            <span
-              class="visually-hidden"
-              data-i18n="nouvel-onglet">
-              (nouvel onglet)
-            </span>
-
-          </a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram <span class="visually-hidden" data-i18n="nouvel-onglet">(nouvel onglet)</span></a>
         </li>
 
       </ul>
 
     </nav>
 
+    <!-- Copyright -->
     <p>© 2026 Althea Systems</p>
 
   </footer>

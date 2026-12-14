@@ -27,7 +27,8 @@
       "Écran OLED",
       "2 piles AAA",
       "Arrêt automatique"
-    ]
+    ],
+    "img":"img/oxymetre_de_pouls.jpeg"
   },
   {
     "id": "stethoscope",
@@ -42,7 +43,8 @@
       "Sans latex",
       "Membrane double fréquence",
       "Longueur 72 cm"
-    ]
+    ],
+    "img": "img/stethoscope.jpg"
   },
   {
     "id": "thermometre",
@@ -57,7 +59,8 @@
       "Infrarouge",
       "Mémoire 32 mesures",
       "Alarme de fièvre"
-    ]
+    ],
+    "img": "img/thermometre_frontal_sans_contact.jpg"
   },
   {
     "id": "otoscope",
@@ -72,7 +75,8 @@
       "Éclairage LED",
       "Grossissement × 3",
       "10 spéculums"
-    ]
+    ],
+    "img": "img/otoscope.jpg"
   },
   {
     "id": "poignet",
@@ -102,11 +106,12 @@
       "Tour de bras 32 à 52 cm",
       "Lavable",
       "Compatible tensiometre de bras"
-    ]
+    ],
+    "img":"img/tensiometre_de _bras _avec _brassard _et manometre.webp"
   },
   {
     "id": "gants",
-    "nom": "gants_examen_en_nitrile <img src=\"x\" onerror=\"alert('Piège XSS')\">",  
+    "nom": "gants_examen_en_nitrile ",  
     "prix": 12.9,
     "stock": 60,
     "prioritaire": false,
@@ -117,6 +122,8 @@
       "Sans poudre",
       "Boîte de 100",
       "Taille M"
-    ]
+    ],
+    "img":"img/gants_examen_en_nitrile.jpg"
+
   }
 ]

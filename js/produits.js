@@ -1,59 +1,53 @@
+// Catalogue des produits Althea Systems, lu depuis data/produits.json 
+export const produits = [];
 
-/* Catalogue des produits Althea Systems */
-export const produits = [
-  {
-    id: "tensiometre-manuel-bras",
-    nom: "Tensiomètre manuel de bras",
-    prix: 29.90,
-    stock: 12,
-    prioritaire: true
-  },
-  {
-    id: "tensiometre-consultation",
-    nom: "Tensiomètre de consultation",
-    prix: 39.90,
-    stock: 6,
-    prioritaire: false
-  },
-  {
-    id: "tensiometre-portable",
-    nom: "Tensiomètre portable",
-    prix: 34.90,
-    stock: 8,
-    prioritaire: true
-  },
-  {
-    id: "tensiometre-compact-bras",
-    nom: "Tensiomètre compact de bras",
-    prix: 44.90,
-    stock: 0,
-    prioritaire: true
-  },
-  {
-    id: "tensiometre-brassard-large",
-    nom: "Tensiomètre avec brassard large",
-    prix: 54.90,
-    stock: 4,
-    prioritaire: false
-  },
-  {
-    id: "tensiometre-electronique-bras",
-    nom: "Tensiomètre électronique de bras",
-    prix: 49.90,
-    stock: 0,
-    prioritaire: false
-  },
+// Crée une erreur avec un type : reseau, absent, serveur ou format
+export const echec = (type, message) =>
+  Object.assign(new Error(message), { type });
 
-  {
-    id: "gants-nitrile-test-xss",
-    nom: 'Gants nitrile <img src="x" onerror="alert(1)">',
-    prix: 12.90,
-    stock: 5,
-    prioritaire: false
+// Vérifie qu'un produit reçu est correct
+export const produitValide = (p) =>
+  p !== null &&
+  typeof p === "object" &&
+  typeof p.id === "string" && /^[a-z0-9-]+$/.test(p.id) &&
+  typeof p.nom === "string" && p.nom.trim() !== "" &&
+  Number.isFinite(p.prix) && p.prix >= 0 &&
+  Number.isFinite(p.stock) && p.stock >= 0;
+
+// Lit le fichier JSON et remplit le tableau produits 
+export async function chargerProduits() {
+  let reponse;
+  try {
+    reponse = await fetch("data/produits.json");
+  } catch {
+    throw echec("reseau", "pas de réseau");
   }
 
-];
+  if (reponse.status === 404) throw echec("absent", "fichier absent");
+  if (!reponse.ok) throw echec("serveur", "serveur en panne");
 
-/* Recherche d'un produit par son identifiant */
+  let donnees;
+  try {
+    donnees = await reponse.json();
+  } catch {
+    throw echec("format", "JSON abîmé");
+  }
+  if (!Array.isArray(donnees)) throw echec("format", "pas un tableau");
+
+  const valides = donnees
+    .filter(produitValide)
+    .map((p) => ({
+      description: "",
+      categorie: "",
+      dateAjout: "",
+      caracteristiques: [],
+      prioritaire: false,
+      ...p
+    }));
+
+  produits.splice(0, produits.length, ...valides);
+}
+
+// Recherche d'un produit par son identifiant 
 export const trouverProduit = (id) =>
   produits.find((produit) => produit.id === id);

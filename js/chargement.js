@@ -1,7 +1,7 @@
 
 import { t } from "./langue.js";
 
-/* Affiche l'indicateur pendant le chargement du catalogue */
+//  Affiche l'indicateur pendant le chargement du catalogue 
 export const montrerChargement = (zone) => {
 
   const etat = document.createElement("div");
@@ -26,7 +26,7 @@ export const montrerChargement = (zone) => {
   // Affiche l'indicateur avant le contenu
   zone.before(etat);
 
-  /* Fonction permettant d'arrêter le chargement */
+//  Fonction permettant d'arrêter le chargement 
   return () => {
 
     etat.remove();
@@ -39,7 +39,7 @@ export const montrerChargement = (zone) => {
   };
 };
 
-/* Affiche un message adapté aux erreurs de chargement */
+//  Affiche un message adapté aux erreurs de chargement 
 export const montrerErreurDonnees = (erreur, zone) => {
 
   // Types d'erreurs autorisés
